@@ -19,5 +19,3 @@ func _draw() -> void:
 		for y in range(112, 608, 32):
 			draw_rect(Rect2(x, y, 2, 2), Color(0.28, 0.37, 0.39, 0.35))
 	draw_rect(Rect2(16, 104, 1120, 504), Color(0.28, 0.39, 0.41), false, 2)
-	for x in range(16, 1136, 32):
-		draw_line(Vector2(x, 610), Vector2(x + 12, 622), Color("c8a469"), 4)

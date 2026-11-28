@@ -1,4 +1,218 @@
-[gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1"]
-[node name="Main_Menu" type="Control"]
+[gd_scene format=3 uid="uid://cx02mvobw5nkr"]
+
+[ext_resource type="Script" uid="uid://yr1b1tyme2ou" path="res://scripts/main_menu.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://w26shwf2mmsf" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallaxback.png" id="2_tbmy8"]
+[ext_resource type="Texture2D" uid="uid://gqvhvg4huk68" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallaxcloud3.png" id="3_jk1qb"]
+[ext_resource type="Texture2D" uid="uid://bitywcgqb1oru" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background Cloud2.png" id="4_5dd4i"]
+[ext_resource type="Texture2D" uid="uid://bgg25t3xmcqoe" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallaxcloud1.png" id="5_lgwnu"]
+[ext_resource type="Texture2D" uid="uid://dutpebfbldi5r" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallax-1.png (2).png" id="6_flqon"]
+[ext_resource type="Texture2D" uid="uid://dfmtbjllpqbnd" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallaxhill2.png" id="7_rcqid"]
+[ext_resource type="Texture2D" uid="uid://cfx1v7p8s62gc" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background road.png" id="8_1ajci"]
+
+[node name="Main_Menu" type="Control" unique_id=178415702]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1")
+
+[node name="Parallax" type="Node2D" parent="." unique_id=13901694]
+position = Vector2(-8, 654)
+scale = Vector2(0.61, 0.61)
+
+[node name="Parallax2D4" type="Parallax2D" parent="Parallax" unique_id=1246617483]
+texture_filter = 1
+scroll_scale = Vector2(0.07, 1)
+scroll_offset = Vector2(0, -291)
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(10, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D4" unique_id=1443692941]
+position = Vector2(0, -249)
+texture = ExtResource("2_tbmy8")
+
+[node name="Parallax2D3" type="Parallax2D" parent="Parallax" unique_id=2072396505]
+texture_filter = 1
+scroll_scale = Vector2(0.1, 1)
+scroll_offset = Vector2(0, -291)
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-10, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D3" unique_id=1162757315]
+position = Vector2(0, -249)
+texture = ExtResource("3_jk1qb")
+
+[node name="Parallax2D2" type="Parallax2D" parent="Parallax" unique_id=1408852391]
+texture_filter = 1
+scroll_scale = Vector2(0.15, 1)
+scroll_offset = Vector2(0, -291)
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-15, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D2" unique_id=750822334]
+position = Vector2(0, -249)
+texture = ExtResource("4_5dd4i")
+
+[node name="Parallax2D" type="Parallax2D" parent="Parallax" unique_id=1516613696]
+texture_filter = 1
+scroll_scale = Vector2(0.3, 1)
+scroll_offset = Vector2(0, -291)
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-30, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D" unique_id=111160511]
+position = Vector2(0, -249)
+texture = ExtResource("5_lgwnu")
+
+[node name="Parallax2D5" type="Parallax2D" parent="Parallax" unique_id=1512608951]
+texture_filter = 1
+scroll_scale = Vector2(0.4, 1)
+scroll_offset = Vector2(0, -291)
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-20, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D5" unique_id=700372714]
+position = Vector2(0, -249)
+texture = ExtResource("6_flqon")
+
+[node name="Parallax2D6" type="Parallax2D" parent="Parallax" unique_id=1862773396]
+texture_filter = 1
+scroll_scale = Vector2(0.9, 1)
+scroll_offset = Vector2(0, -291)
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-25, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D6" unique_id=951300665]
+position = Vector2(0, -249)
+texture = ExtResource("7_rcqid")
+
+[node name="Parallax2D7" type="Parallax2D" parent="Parallax" unique_id=924775177]
+texture_filter = 1
+scroll_offset = Vector2(-30, -291)
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-35, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D7" unique_id=1767343655]
+position = Vector2(0, -249)
+texture = ExtResource("8_1ajci")
+
+[node name="Node2D" type="Control" parent="." unique_id=1592692789]
+anchors_preset = 0
+offset_left = -300.0
+offset_top = -90.0
+offset_right = -300.0
+offset_bottom = -90.0
+
+[node name="Label" type="Label" parent="Node2D" unique_id=1370331605]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 144.0
+offset_right = 976.0
+offset_bottom = 276.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.22352941)
+theme_override_font_sizes/font_size = 96
+text = "Z-BEAM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Node2D" unique_id=82411743]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 272.0
+offset_right = 976.0
+offset_bottom = 308.0
+theme_override_font_sizes/font_size = 20
+text = "Clean the dead, save the living."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="Button" parent="Node2D" unique_id=1937457518]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 456.0
+offset_top = 344.0
+offset_right = 696.0
+offset_bottom = 392.0
+text = "START"
+
+[node name="LevelsButton" type="Button" parent="Node2D" unique_id=574872963]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 456.0
+offset_top = 408.0
+offset_right = 696.0
+offset_bottom = 456.0
+text = "LEVEL-SELECT"
+
+[node name="SoundButton" type="Button" parent="Node2D" unique_id=505240637]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 456.0
+offset_top = 472.0
+offset_right = 696.0
+offset_bottom = 520.0
+text = "SOUND-ON"
+
+[node name="LevelMakerButton" type="Button" parent="Node2D" unique_id=146867891]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 456.0
+offset_top = 536.0
+offset_right = 696.0
+offset_bottom = 584.0
+text = "LEVEL-MAKER"
+
+[node name="LoadButton" type="Button" parent="Node2D" unique_id=1309987033]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 456.0
+offset_top = 600.0
+offset_right = 696.0
+offset_bottom = 648.0
+text = "LOAD-LEVEL"
+
+[node name="LoadPanel" type="PanelContainer" parent="." unique_id=889063310]
+unique_name_in_owner = true
+z_index = 10
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -150.0
+offset_right = 260.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="LoadPanel" unique_id=653410122]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="LoadPanel/VBox" unique_id=1822564279]
+layout_mode = 2
+text = "Paste a level code"
+
+[node name="CodeBox" type="LineEdit" parent="LoadPanel/VBox" unique_id=2059690090]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "___"
+
+[node name="CodeError" type="Label" parent="LoadPanel/VBox" unique_id=1594594257]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.039215688, 0, 1)
+
+[node name="Buttons" type="HBoxContainer" parent="LoadPanel/VBox" unique_id=518189876]
+layout_mode = 2
+
+[node name="PlayCodeButton" type="Button" parent="LoadPanel/VBox/Buttons" unique_id=186891668]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+
+[node name="CancelButton" type="Button" parent="LoadPanel/VBox/Buttons" unique_id=369878398]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cancel"

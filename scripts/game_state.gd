@@ -14,6 +14,15 @@ var save_path: String = SAVE_PATH
 # True when playing through from the Play button: every level gets its cutscene first.
 # False when a level was picked from Level Select: levels lead straight into each other.
 var story_mode: bool = false
+# Level editor (dev tool). While test_level has a level in it, main.tscn plays that
+# instead of a levels.gd level, and Next / Level Select go back to the editor.
+const EDITOR_SCENE = "res://scenes/level_editor.tscn"
+var test_level: Dictionary = {}
+# Which editor a test goes back to (the level maker sets this to itself).
+var test_return_scene: String = EDITOR_SCENE
+# What the editor had open, so it comes back after a test.
+var editor_level: Dictionary = {}
+var editor_level_index: int = -1
 
 func _ready() -> void:
 	var save := ConfigFile.new()

@@ -8,6 +8,16 @@ static func optic(x: float, y: float, angle: float, kind: String = "mirror", fix
 # A small mirror that stays put but can be turned. Use kind = "splitter" for a pivot splitter.
 static func pivot(x: float, y: float, angle: float, kind: String = "mirror") -> Dictionary:
 	return optic(x, y, angle, kind, false, true)
+	
+# A pivot that glides from (x, y) to (to_x, to_y) over `time` seconds while the laser fires.
+static func slider(x: float, y: float, angle: float, to_x: float, to_y: float, time: float = 2.0, kind: String = "mirror") -> Dictionary:
+	var info := optic(x, y, angle, kind, false, true)
+	info["slide_to"] = Vector2(to_x, to_y)
+	info["slide_time"] = time
+	return info
+
+static func reactor(x: float, y: float, fixed: bool = false, is_pivot: bool = false) -> Dictionary:
+	return optic(x, y, 0, "reactor", fixed, is_pivot)
 		
 static func wall(x: float, y: float, w: float, h: float) -> Dictionary:
 	return {"pos": Vector2(x, y), "size": Vector2(w, h)}
@@ -21,16 +31,16 @@ static func all() -> Array[Dictionary]:
 			"zombies": [Vector2(400, 300)],
 			"humans": [Vector2(576, 544)], "walls": [],
 		},
-		{
+		{ 
 			"name": "Shaft blocked", "hint": "A researcher is standing in the shaft. Turn early, then turn again.",
-			"optics": [optic(832, 576, 0), optic(960, 576, 0)],
+			"optics": [optic(832, 576, 0), optic(960, 576, 0), slider(576, 200, 135, 576, 500, 3.0)],
 			"solution": [optic(64, 288, 45), optic(1088, 288, 45)],
 			"zombies": [Vector2(64, 192), Vector2(608, 288), Vector2(1088, 480)],
 			"humans": [Vector2(608, 480)], "walls": [],
 		},
 		{
 			"name": "Long way up", "hint": "Go low first, then climb. Mind which way you turn at the top.",
-			"optics": [optic(816, 576, 0), optic(944, 576, 0), optic(1072, 576, 0)],
+			"optics": [optic(816, 576, 0), optic(944, 576, 0), optic(1072, 576, 0), slider(400, 300, 45, 800, 300)],
 			"solution": [optic(64, 512, 45), optic(704, 512, 135), optic(704, 192, 135)],
 			"zombies": [Vector2(384, 512), Vector2(704, 320), Vector2(960, 192)],
 			"humans": [Vector2(192, 192), Vector2(1088, 512)], "walls": [],
@@ -58,11 +68,10 @@ static func all() -> Array[Dictionary]:
 		},
 		{
 			"name": "Switchback", "hint": "Walls cut the room into lanes. Four turns, and every lane has a zombie.",
-			"optics": [optic(608, 144, 0), optic(720, 144, 0), optic(944, 144, 0), optic(1056, 144, 0)],
+			"optics": [optic(656, 176, 270), optic(512, 176, 90), reactor(576, 432)],
 			"solution": [optic(64, 560, 45), optic(448, 560, 135), optic(448, 224, 135), optic(832, 224, 45)],
-			"zombies": [Vector2(256, 560), Vector2(448, 400), Vector2(640, 224), Vector2(832, 448)],
-			"humans": [Vector2(1088, 224), Vector2(448, 160)],
-			"walls": [wall(640, 464, 24, 288), wall(256, 352, 288, 24)],
+			"zombies": [Vector2(288, 440), Vector2(416, 272), Vector2(664, 360), Vector2(856, 432), Vector2(104, 352), Vector2(1080, 344), Vector2(480, 544)],
+			"humans": [Vector2(1088, 528), Vector2(96, 528)], "walls": [wall(1000, 464, 24, 288), wall(200, 472, 24, 288)]
 		},
 		{
 			"name": "Crossfire", "hint": "The bolted splitter sends beams both ways. Catch each one before it reaches a researcher.",

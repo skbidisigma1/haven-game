@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://dqr050wikffa4" path="res://scripts/dialogue_line.gd.gd" id="10_ajdlv"]
 [ext_resource type="Texture2D" uid="uid://bvjf1mksamumj" path="res://assets/CutsceneAssets/Faces/client1-2.png.png" id="11_ktgd5"]
 [ext_resource type="PackedScene" uid="uid://duplhl8u5qmps" path="res://scenes/dialogue_box.tscn" id="11_pejgv"]
-[ext_resource type="Texture2D" uid="uid://b7x8xtv13pvmf" path="res://assets/CutsceneAssets/Faces/client12-3.png.png" id="12_2gool"]
+[ext_resource type="Texture2D" uid="uid://dgv57g262vfu" path="res://assets/CutsceneAssets/Faces/client1-1.png.png" id="12_2gool"]
 [ext_resource type="PackedScene" uid="uid://cohgxfn4j821u" path="res://scenes/building.tscn" id="12_qf8jl"]
 [ext_resource type="Texture2D" uid="uid://dfkt0nar3tjmf" path="res://assets/CutsceneAssets/BackgroundParralax/greensky/gs2-1.png.png" id="12_ur7ip"]
 [ext_resource type="Texture2D" uid="uid://dgod4qj4g6m7t" path="res://assets/CutsceneAssets/BackgroundParralax/greensky/greensky-1.png (2).png" id="13_2gool"]
@@ -304,6 +304,7 @@ texture_filter = 1
 scroll_scale = Vector2(0.07, 1)
 scroll_offset = Vector2(0, -291)
 repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-1, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D4" unique_id=1417052916]
 position = Vector2(0, -249)
@@ -314,6 +315,7 @@ texture_filter = 1
 scroll_scale = Vector2(0.1, 1)
 scroll_offset = Vector2(0, -291)
 repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-2, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D3" unique_id=182229303]
 position = Vector2(0, -249)
@@ -324,6 +326,7 @@ texture_filter = 1
 scroll_scale = Vector2(0.15, 1)
 scroll_offset = Vector2(0, -291)
 repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-5, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D2" unique_id=1468492959]
 position = Vector2(0, -249)
@@ -334,6 +337,7 @@ texture_filter = 1
 scroll_scale = Vector2(0.3, 1)
 scroll_offset = Vector2(0, -291)
 repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-10, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D" unique_id=115278652]
 position = Vector2(0, -249)

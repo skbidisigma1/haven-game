@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://wc85c81gdty0"]
+
+[ext_resource type="Script" uid="uid://c45jnio5wlt64" path="res://scripts/arena.gd" id="1_0itpi"]
+[ext_resource type="Script" uid="uid://cctu1hepfqgca" path="res://scripts/level_maker.gd" id="1_gqp6l"]
+[ext_resource type="PackedScene" uid="uid://clskkk07cjb2n" path="res://scenes/laser_gun.tscn" id="2_gqp6l"]
+
+[node name="LevelMaker" type="Control" unique_id=140350562]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gqp6l")
+
+[node name="Board" type="Node2D" parent="." unique_id=1466625275]
+position = Vector2(0, -48)
+
+[node name="Arena" type="Node2D" parent="Board" unique_id=1492613433]
+script = ExtResource("1_0itpi")
+
+[node name="LaserGun" parent="Board" unique_id=882786221 instance=ExtResource("2_gqp6l")]
+
+[node name="LevelContainer" type="Node2D" parent="Board" unique_id=1424386198]
+
+[node name="Handles" type="Node2D" parent="Board" unique_id=1982348329]
+
+[node name="Tray" type="Node2D" parent="." unique_id=767392057]
+
+[node name="mirror" type="Marker2D" parent="Tray" unique_id=461684028]
+
+[node name="splitter" type="Marker2D" parent="Tray" unique_id=233184492]
+
+[node name="pivot" type="Marker2D" parent="Tray" unique_id=1204167848]
+
+[node name="pivot_splitter" type="Marker2D" parent="Tray" unique_id=1138499568]
+
+[node name="reactor" type="Marker2D" parent="Tray" unique_id=851493181]
+
+[node name="slider" type="Marker2D" parent="Tray" unique_id=1028204671]
+
+[node name="wall" type="Marker2D" parent="Tray" unique_id=610568622]
+
+[node name="zombie" type="Marker2D" parent="Tray" unique_id=869480373]
+
+[node name="researcher" type="Marker2D" parent="Tray" unique_id=604789989]
+
+[node name="TopBar" type="HBoxContainer" parent="." unique_id=1923819510]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 4.0
+offset_right = 1136.0
+offset_bottom = 36.0
+
+[node name="BackButton" type="Button" parent="TopBar" unique_id=764309277]
+layout_mode = 2
+text = "Back
+"
+
+[node name="NameEdit" type="LineEdit" parent="TopBar" unique_id=1166035830]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Level name"
+
+[node name="HintEdit" type="LineEdit" parent="TopBar" unique_id=1498575325]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Hint"
+
+[node name="TestButton" type="Button" parent="TopBar" unique_id=759678919]
+layout_mode = 2
+text = "Test"
+
+[node name="ShareButton" type="Button" parent="TopBar" unique_id=1975538786]
+layout_mode = 2
+text = "Share Code"
+
+[node name="HelpButton" type="Button" parent="TopBar" unique_id=1056770735]
+layout_mode = 2
+text = "Help"
+
+[node name="HelpPanel" type="PanelContainer" parent="." unique_id=538137231]
+z_index = 5
+layout_mode = 0
+offset_left = 271.0
+offset_top = 107.0
+offset_right = 871.0
+offset_bottom = 507.0
+
+[node name="Label" type="Label" parent="HelpPanel" unique_id=241608551]
+layout_mode = 2
+text = "Drag a piece from the tray onto the board to place it.
+Drag a placed piece to move it. Drop it off the board to delete it.
+R or right-click: rotate. Hold Shift to turn the other way.
+   Walls flip between lying flat and standing up.
+F: fixed. The player can't move or turn it.
+X or Delete: delete the piece under the mouse.
+Sliders: drag the dot to set where it slides to.
+   Mouse wheel over the dot: slower or faster.
+Test: play your level.   Share Code: copy a code others can paste.
+
+Click this panel to close it."
+autowrap_mode = 2

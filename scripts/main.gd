@@ -8,6 +8,10 @@ const GUN_POSITION := Vector2(576, 120)
 const GUN_ROTATION_DEGREES := 90.0
 # Seconds the laser waits after the last zombie is out before it fires.
 const ZOMBIE_REVEAL_DELAY := 1.0
+# Seconds the beam takes to grow from the gun to full length.
+const LASER_GROW_TIME := 0.8
+# Seconds to look at the finished shot before the win/lose menu comes up (every level).
+const RESULT_DELAY := 1.5
 const LEVEL_DATA = preload("res://scripts/levels.gd")
 const PLATFORM = preload("res://scenes/platform.tscn")
 const ZOMBIE = preload("res://scenes/zombie.tscn")
@@ -57,7 +61,8 @@ func load_level(index: int) -> void:
 	active_humanoids.clear()
 	active_platforms.clear()
 	last_laser_data.clear()
-	var data: Dictionary = levels[current_level_index]
+	# Testing from the level editor plays the editor's level instead.
+	var data: Dictionary = GameState.test_level if _testing() else levels[current_level_index]
 	laser_gun.position = GUN_POSITION
 	laser_gun.rotation_degrees = GUN_ROTATION_DEGREES
 	for info in data["walls"]:
@@ -72,6 +77,11 @@ func load_level(index: int) -> void:
 		optic.kind = info["kind"]
 		optic.fixed = info["fixed"]
 		optic.pivot = info.get("pivot", false)
+		# Sliding pivots: where they glide to, and how long it takes.
+		if info.has("slide_to"):
+			optic.pivot = true
+			optic.slide_to = info["slide_to"]
+			optic.slide_time = info.get("slide_time", 2.0)
 		optic.can_interact = false
 		level_container.add_child(optic)
 		active_platforms.append(optic)
@@ -122,12 +132,21 @@ func _on_go_pressed() -> void:
 	await get_tree().physics_frame
 	if this_generation != generation or current_state != State.FIRING: return
 	$LaserSound.play()
-	last_laser_data = laser_gun.fire_laser()
+	# If anything slides, the beam stays on (re-tracing every frame) for the longest slide.
+	var slide_time := 0.0
+	for optic in active_platforms:
+		if optic.is_slider(): slide_time = maxf(slide_time, optic.slide_time)
+	last_laser_data = laser_gun.fire_laser(LASER_GROW_TIME, slide_time)
+	if slide_time <= 0.0: return
+	# Let the beam reach full length, then start the sliders moving.
+	await get_tree().create_timer(LASER_GROW_TIME, false).timeout
+	if this_generation != generation or current_state != State.FIRING: return
+	for optic in active_platforms: optic.start_slide()
 
 func _on_shooting_finished(data: Dictionary) -> void:
 	last_laser_data = data
 	var this_generation := generation
-	await get_tree().create_timer(0.5, false).timeout
+	await get_tree().create_timer(RESULT_DELAY, false).timeout
 	if this_generation == generation: _evaluate_result()
 
 func _update_targets() -> void:
@@ -145,7 +164,7 @@ func _evaluate_result() -> void:
 		MusicPlayer.play_build()
 		ui.show_failure("A researcher was hit. Keep every beam branch clear of researchers.", tries_left)
 	elif hits.size() == active_zombies.size():
-		GameState.complete_level(current_level_index, MAX_TRIES - tries_left)
+		if not _testing(): GameState.complete_level(current_level_index, MAX_TRIES - tries_left)
 		MusicPlayer.play_victory()
 		ui.show_victory(current_level_index == levels.size() - 1, MAX_TRIES - tries_left, active_zombies.size())
 	else:
@@ -160,6 +179,8 @@ func _on_edit_placements_requested() -> void:
 	for target in active_zombies + active_humanoids: target.set_hit(false)
 	# Zombies duck back into their cracks until the next shot.
 	for target in active_zombies: target.hide_in_crack()
+	# Sliders go back to the start of their track.
+	for optic in active_platforms: optic.return_to_start()
 	_update_targets()
 	MusicPlayer.play_build()
 	_enter_planning()
@@ -171,6 +192,9 @@ func _on_reset_requested() -> void:
 	SceneTransition.cover(func(): load_level(current_level_index))
 
 func _on_next_level_requested() -> void:
+	if _testing():
+		_back_to_editor()
+		return
 	if current_level_index < levels.size() - 1:
 		if GameState.story_mode:
 			# Playing through from the start: show the next level's cutscene first.
@@ -194,7 +218,21 @@ func _toggle_pause() -> void:
 		get_tree().paused = true
 		ui.show_pause()
 
+# True while playing a level sent from the level editor.
+func _testing() -> bool:
+	return not GameState.test_level.is_empty()
+
+func _back_to_editor() -> void:
+	generation += 1
+	get_tree().paused = false
+	var back := GameState.test_return_scene
+	GameState.test_return_scene = GameState.EDITOR_SCENE
+	SceneTransition.change_scene(back)
+
 func _on_level_select_requested() -> void:
+	if _testing():
+		_back_to_editor()
+		return
 	generation += 1
 	# Leaving for Level Select ends the play-through.
 	GameState.story_mode = false

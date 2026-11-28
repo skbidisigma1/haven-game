@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://mo8v0us0fn87"]
 
 [ext_resource type="Script" uid="uid://bxml332qxjpdk" path="res://scripts/platform.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://jg171248p1uw" path="res://assets/Pivot-3.png (1).png" id="2_6f2a1"]
 [ext_resource type="Texture2D" uid="uid://cpok483mgr33t" path="res://assets/sprites/mirrorglass-2.png.png" id="2_507ja"]
+[ext_resource type="Texture2D" uid="uid://6g08tb53nqyk" path="res://assets/Pivot-3.png (1)-1.png.png" id="2_pvkk7"]
 [ext_resource type="Texture2D" uid="uid://beyxhyg8m8qaq" path="res://assets/sprites/mirror-1.png (2).png" id="3_n1ckp"]
+[ext_resource type="Texture2D" uid="uid://l7bdrkrp80st" path="res://assets/normalpivotyay.png" id="3_pvkk7"]
 [ext_resource type="Texture2D" uid="uid://ckpil5dnrbvr8" path="res://assets/Pivot-1.png.png" id="4_u7qrw"]
 [ext_resource type="Texture2D" uid="uid://45ukp7wop4l1" path="res://assets/Pivot-2.png.png" id="5_6f2a1"]
+[ext_resource type="Texture2D" uid="uid://cvmb5gclgq56f" path="res://assets/sprites/Reactor.png" id="7_r8v6l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_507ja"]
 size = Vector2(104, 16)
@@ -13,11 +15,79 @@ size = Vector2(104, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pxlae"]
 size = Vector2(56, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvkk7"]
+atlas = ExtResource("7_r8v6l")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1oqhx"]
+atlas = ExtResource("7_r8v6l")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5530"]
+atlas = ExtResource("7_r8v6l")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apxtv"]
+atlas = ExtResource("7_r8v6l")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ba144"]
+atlas = ExtResource("7_r8v6l")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dt14"]
+atlas = ExtResource("7_r8v6l")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pxlae"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvkk7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1oqhx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5530")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apxtv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ba144")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dt14")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}]
+
 [node name="Platform" type="StaticBody2D" unique_id=1070941659]
 script = ExtResource("1")
+track_overhang = 32.0
+
+[node name="SliderBase" type="NinePatchRect" parent="." unique_id=306748410]
+offset_right = 78.0
+offset_bottom = 40.0
+texture = ExtResource("2_pvkk7")
+region_rect = Rect2(0, 0, 128, 64)
+patch_margin_left = 39
+patch_margin_top = 29
+patch_margin_right = 39
+patch_margin_bottom = 30
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="PivotBase" type="Sprite2D" parent="." unique_id=534426040]
-texture = ExtResource("2_6f2a1")
+texture = ExtResource("3_pvkk7")
 
 [node name="Rope" type="Line2D" parent="." unique_id=1628547076]
 z_index = 1
@@ -45,3 +115,15 @@ texture = ExtResource("4_u7qrw")
 
 [node name="PivotSplitterSprite" type="Sprite2D" parent="." unique_id=2143920010]
 texture = ExtResource("5_6f2a1")
+
+[node name="ReactorShape" type="CollisionPolygon2D" parent="." unique_id=542292891]
+position = Vector2(0, -1)
+polygon = PackedVector2Array(32, -14, 32, 14, 14, 32, -14, 32, -32, 14, -32, -14, -14, -32, 14, -32)
+
+[node name="ReactorSprite" type="AnimatedSprite2D" parent="." unique_id=1563770042]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_pxlae")
+animation = &"hit"
+autoplay = "idle"
+frame = 2
+frame_progress = 1.0

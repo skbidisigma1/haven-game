@@ -55,6 +55,7 @@ position = Vector2(-12, 43)
 shape = SubResource("RectangleShape2D_pxlae")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=623442745]
+z_index = 7
 emitting = false
 amount = 45
 lifetime = 8.11
@@ -76,6 +77,7 @@ scale_amount_max = 45.06
 color = Color(0.6967597, 0.93834263, 0.7398748, 1)
 
 [node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=987438198]
+z_index = 7
 emitting = false
 amount = 45
 lifetime = 2.4799999999999995

@@ -1,22 +1,29 @@
 extends StaticBody2D
 class_name ObstacleWall
 
+# Set by the level (levels.gd wall(x, y, w, h)). The wall is centred on its position.
 var wall_size := Vector2(24, 200)
+# Every wall is this thick, whatever the level says. The level only decides the length.
+@export var wall_thickness: float = 24.0
+
+# A NinePatchRect styled in obstacle_wall.tscn. Its art is drawn as a VERTICAL wall;
+# the script only stretches it to the right length and turns it sideways for horizontal walls.
+@onready var art: NinePatchRect = get_node_or_null("Art")
 
 func _ready() -> void:
 	add_to_group("walls")
+	# Thin the short side down to wall_thickness (the long side stays as the level set it).
+	if wall_size.y >= wall_size.x: wall_size.x = wall_thickness
+	else: wall_size.y = wall_thickness
 	var shape := RectangleShape2D.new()
 	shape.size = wall_size
 	$CollisionShape2D.shape = shape
-	queue_redraw()
-
-func _draw() -> void:
-	var rect := Rect2(-wall_size / 2, wall_size)
-	draw_rect(rect.grow(3), Color("101b22"))
-	draw_rect(rect, Color("536365"))
-	draw_rect(rect.grow(-4), Color("35474b"))
-	var along_y := wall_size.y > wall_size.x
-	var length: float = wall_size.y if along_y else wall_size.x
-	for i in range(12, int(length), 24):
-		var point := Vector2(0, -length / 2 + i) if along_y else Vector2(-length / 2 + i, 0)
-		draw_rect(Rect2(point - Vector2(2, 2), Vector2(4, 4)), Color("9ca797"))
+	if art:
+		var vertical := wall_size.y >= wall_size.x
+		var thickness: float = wall_size.x if vertical else wall_size.y
+		var length: float = wall_size.y if vertical else wall_size.x
+		art.size = Vector2(thickness, length)
+		# Turn around the wall's centre, so a horizontal wall is the same art lying down.
+		art.pivot_offset = art.size / 2.0
+		art.position = -art.size / 2.0
+		art.rotation_degrees = 0.0 if vertical else 90.0
