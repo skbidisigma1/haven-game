@@ -1,0 +1,459 @@
+[gd_scene format=3 uid="uid://knjwab2q8xsy"]
+
+[ext_resource type="Texture2D" uid="uid://w26shwf2mmsf" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallaxback.png" id="1_3wfwd"]
+[ext_resource type="Texture2D" uid="uid://4fn3n6vrlag7" path="res://assets/CutsceneAssets/verystart/epicsky1-1.png (3).png" id="1_oufdl"]
+[ext_resource type="Texture2D" uid="uid://drvc1iigffh7d" path="res://assets/CutsceneAssets/verystart/epicsky1-1.png.png" id="1_pgprn"]
+[ext_resource type="Texture2D" uid="uid://dnmdtwt13gyge" path="res://assets/CutsceneAssets/verystart/epicsky1-2.png.png" id="2_0u8eh"]
+[ext_resource type="Texture2D" uid="uid://gqvhvg4huk68" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallaxcloud3.png" id="2_38grc"]
+[ext_resource type="Texture2D" uid="uid://bgr167x0y3nsy" path="res://assets/CutsceneAssets/verystart/epicsky1-1.png (1).png" id="2_ro0we"]
+[ext_resource type="Texture2D" uid="uid://xnydvgg40e1s" path="res://assets/CutsceneAssets/verystart/CompleteVan-16.png.png" id="2_sy343"]
+[ext_resource type="Texture2D" uid="uid://qxkf820mgdxc" path="res://assets/CutsceneAssets/verystart/epicsky1-1.png (2).png" id="3_oufdl"]
+[ext_resource type="Texture2D" uid="uid://bitywcgqb1oru" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background Cloud2.png" id="3_sy343"]
+[ext_resource type="Texture2D" uid="uid://bgg25t3xmcqoe" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallaxcloud1.png" id="4_56g5u"]
+[ext_resource type="Texture2D" uid="uid://d1rv3isiukjds" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallax-1.png (1).png" id="5_hgxqt"]
+[ext_resource type="PackedScene" uid="uid://ckpln1b8qn78w" path="res://assets/CutsceneAssets/Zombie.tscn" id="11_62yp1"]
+
+[sub_resource type="Animation" id="Animation_eunr4"]
+resource_name = "CityOrientation"
+
+[sub_resource type="Animation" id="Animation_0u8eh"]
+resource_name = "EmployeeOrientation"
+length = 16.066668
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Epicsky11_png:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Epicsky11_png(1):position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.98, 5.02, 8.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(80, 394), Vector2(84, 132), Vector2(84, 132)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Epicsky11_png(2):position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2.98, 5.02, 7.23, 7.46, 7.77, 8, 8.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(80, 394), Vector2(84, 132), Vector2(84, 132), Vector2(92, 110.999985), Vector2(92, 110.999985), Vector2(99.00001, 41), Vector2(-210, 379.00006)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.98, 5.02, 9.533334, 10.166667, 10.5, 13.033334, 14.21, 14.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-382, -212), Vector2(-4, 210), Vector2(0, 0), Vector2(27, -8), Vector2(27, -8), Vector2(200, -8), Vector2(595, -327), Vector2(865, -426), Vector2(595, -660)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera2D:zoom")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(3.0333333, 5.1666665, 8.9, 9.533334, 10.6, 13.1, 14.48, 14.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.61, 0.61), Vector2(13, 13), Vector2(13, 13), Vector2(1, 1), Vector2(1, 1), Vector2(3, 3)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Epicsky11_png(2):rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(7.23, 7.47, 7.77, 8.033334, 8.233334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.111899875, -0.111899875, -1.9128808601857852, -2.7332015]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Epicsky11_png(1):skew")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(8.5),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Epicsky11_png(1):rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(8.52),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Epicsky11_png:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.98, 9.43),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-10, 0), Vector2(11, -4)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Epicsky11_png:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(9.72),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Epicsky11_png(1):visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(9.72),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Epicsky11_png(2):visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(9.72),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Sprite2D:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(9.74, 10.17),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(62.999996, -23), Vector2(62.999996, -36)]
+}
+
+[sub_resource type="Animation" id="Animation_pgprn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Epicsky11_png:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Epicsky11_png(1):position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Epicsky11_png(2):position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-382, -212)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Camera2D:zoom")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Epicsky11_png(2):rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Epicsky11_png(1):skew")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Epicsky11_png(1):rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Epicsky11_png:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-10, 0)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Epicsky11_png:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Epicsky11_png(1):visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Epicsky11_png(2):visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Sprite2D:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(62.999996, -23)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eunr4"]
+_data = {
+&"CityOrientation": SubResource("Animation_eunr4"),
+&"EmployeeOrientation": SubResource("Animation_0u8eh"),
+&"RESET": SubResource("Animation_pgprn")
+}
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pxlae"]
+distance = -18.0
+
+[node name="Node2D" type="Node2D" unique_id=1406974842]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=589768057]
+libraries/ = SubResource("AnimationLibrary_eunr4")
+autoplay = &"EmployeeOrientation"
+
+[node name="Parallax" type="Node2D" parent="." unique_id=1761414351]
+position = Vector2(-50, 26)
+
+[node name="Parallax2D4" type="Parallax2D" parent="Parallax" unique_id=1379805087]
+texture_filter = 1
+scroll_scale = Vector2(0.07, 1)
+scroll_offset = Vector2(0, -291)
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D4" unique_id=1186569852]
+position = Vector2(0, -249)
+texture = ExtResource("1_3wfwd")
+
+[node name="CompleteVan16_png" type="Sprite2D" parent="Parallax" unique_id=413792828]
+position = Vector2(545, -743)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_sy343")
+
+[node name="Parallax2D3" type="Parallax2D" parent="Parallax" unique_id=1011355890]
+texture_filter = 1
+scroll_scale = Vector2(0.1, 1)
+scroll_offset = Vector2(0, -291)
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-2, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D3" unique_id=615153601]
+position = Vector2(0, -249)
+texture = ExtResource("2_38grc")
+
+[node name="Parallax2D2" type="Parallax2D" parent="Parallax" unique_id=262804028]
+texture_filter = 1
+scroll_scale = Vector2(0.15, 1)
+scroll_offset = Vector2(0, -291)
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-5, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D2" unique_id=1104907694]
+position = Vector2(0, -249)
+texture = ExtResource("3_sy343")
+
+[node name="Parallax2D" type="Parallax2D" parent="Parallax" unique_id=1833251142]
+texture_filter = 1
+scroll_scale = Vector2(0.3, 1)
+scroll_offset = Vector2(0, -291)
+repeat_size = Vector2(3840, 0)
+autoscroll = Vector2(-10, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax/Parallax2D" unique_id=1566235453]
+position = Vector2(0, -249)
+texture = ExtResource("4_56g5u")
+
+[node name="Epicsky11_png(3)" type="Sprite2D" parent="." unique_id=1321055432]
+position = Vector2(376, -512)
+texture = ExtResource("1_oufdl")
+
+[node name="Epicsky12_png" type="Sprite2D" parent="." unique_id=1855205865]
+position = Vector2(727, -513)
+texture = ExtResource("2_0u8eh")
+
+[node name="Epicsky11_png" type="Sprite2D" parent="." unique_id=1110795498]
+z_index = 3
+position = Vector2(-10, 0)
+texture = ExtResource("1_pgprn")
+
+[node name="Epicsky11_png(1)" type="Sprite2D" parent="." unique_id=271917643]
+z_index = 3
+texture = ExtResource("2_ro0we")
+
+[node name="Epicsky11_png(2)" type="Sprite2D" parent="." unique_id=1841867571]
+z_index = 3
+skew = 0.034906585
+texture = ExtResource("3_oufdl")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=509049818]
+position = Vector2(-382, -212)
+
+[node name="Area2D" parent="." unique_id=1853806185 instance=ExtResource("11_62yp1")]
+z_index = 2
+position = Vector2(84, 7.0000005)
+scale = Vector2(0.1, 0.1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1583438348]
+position = Vector2(13, 0)
+shape = SubResource("WorldBoundaryShape2D_pxlae")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=711539581]
+z_index = 1
+position = Vector2(62.999996, -23)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_hgxqt")
+
+[node name="Area2D2" parent="." unique_id=986554398 instance=ExtResource("11_62yp1")]
+z_index = 1
+position = Vector2(148, 4.9999995)
+scale = Vector2(0.1, 0.1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2026070323]
+z_index = 1
+position = Vector2(447, -36)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("5_hgxqt")
+
+[node name="Area2D3" parent="." unique_id=94621032 instance=ExtResource("11_62yp1")]
+position = Vector2(526, 8.999998)
+scale = Vector2(0.1, 0.1)
