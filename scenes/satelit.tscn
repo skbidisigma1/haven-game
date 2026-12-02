@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d2itw4gvnoj3r"]
+
+[ext_resource type="Texture2D" uid="uid://b03md8ghjeauw" path="res://assets/sprites/CompleteVanWithBlueprints.png" id="1_loon4"]
+[ext_resource type="Script" uid="uid://cxmulrp6p5flf" path="res://scripts/satelit.gd" id="2_up4qv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvbpj"]
+atlas = ExtResource("1_loon4")
+region = Rect2(1920, 2048, 640, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1087h"]
+atlas = ExtResource("1_loon4")
+region = Rect2(2560, 2048, 640, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5323c"]
+atlas = ExtResource("1_loon4")
+region = Rect2(0, 2560, 640, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pxlae"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvbpj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1087h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5323c")
+}],
+"loop": 0,
+"name": &"go",
+"speed": 2.0
+}]
+
+[node name="Satelit" type="AnimatedSprite2D" unique_id=2068403832]
+sprite_frames = SubResource("SpriteFrames_pxlae")
+animation = &"go"
+script = ExtResource("2_up4qv")

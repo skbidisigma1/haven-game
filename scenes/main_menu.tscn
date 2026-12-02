@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dutpebfbldi5r" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallax-1.png (2).png" id="6_flqon"]
 [ext_resource type="Texture2D" uid="uid://dfmtbjllpqbnd" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallaxhill2.png" id="7_rcqid"]
 [ext_resource type="Texture2D" uid="uid://cfx1v7p8s62gc" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background road.png" id="8_1ajci"]
+[ext_resource type="PackedScene" uid="uid://iwe0dgurkgnv" path="res://scenes/Logo.tscn" id="9_jk1qb"]
 
 [node name="Main_Menu" type="Control" unique_id=178415702]
 layout_mode = 3
@@ -101,18 +102,10 @@ offset_top = -90.0
 offset_right = -300.0
 offset_bottom = -90.0
 
-[node name="Label" type="Label" parent="Node2D" unique_id=1370331605]
-layout_mode = 0
-offset_left = 176.0
-offset_top = 144.0
-offset_right = 976.0
-offset_bottom = 276.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.22352941)
-theme_override_font_sizes/font_size = 96
-text = "Z-BEAM"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="AnimatedSprite2D" parent="Node2D" unique_id=283107340 instance=ExtResource("9_jk1qb")]
+position = Vector2(563, 210)
+scale = Vector2(12, 12)
+idle_on_start = true
 
 [node name="Label2" type="Label" parent="Node2D" unique_id=82411743]
 layout_mode = 0
@@ -132,7 +125,7 @@ offset_left = 456.0
 offset_top = 344.0
 offset_right = 696.0
 offset_bottom = 392.0
-text = "START"
+text = "STORY-MODE "
 
 [node name="LevelsButton" type="Button" parent="Node2D" unique_id=574872963]
 unique_name_in_owner = true

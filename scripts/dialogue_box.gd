@@ -32,10 +32,16 @@ func play_all() -> void:
 		next_line()
 		# Waiting with a tween on this node means the wait stops cleanly
 		# if the scene ends partway through.
-		await create_tween().tween_interval(seconds_per_line).finished
+		await create_tween().tween_interval(_seconds_for(lines[i])).finished
 	panel.hide()
 	playing = false
 	finished.emit()
+
+# This line's own time if it has one, otherwise the box's default.
+func _seconds_for(line: DialogueLine) -> float:
+	if line != null and line.seconds > 0.0:
+		return line.seconds
+	return seconds_per_line
 
 # Shows the next line. Can also be called from an AnimationPlayer key.
 func next_line() -> void:
@@ -46,6 +52,9 @@ func next_line() -> void:
 	var line := lines[index]
 	if line == null:
 		return   # an empty slot in the list; skip it
+	if line.text.strip_edges().is_empty():
+		panel.hide()
+		return
 	panel.show()
 	# Swap the face for this line, or hide the face box if there isn't one.
 	portrait.texture = line.portrait

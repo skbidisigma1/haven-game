@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://drvc1iigffh7d" path="res://assets/CutsceneAssets/verystart/epicsky1-1.png.png" id="1_pgprn"]
 [ext_resource type="Texture2D" uid="uid://dnmdtwt13gyge" path="res://assets/CutsceneAssets/verystart/epicsky1-2.png.png" id="2_0u8eh"]
 [ext_resource type="Texture2D" uid="uid://gqvhvg4huk68" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallaxcloud3.png" id="2_38grc"]
+[ext_resource type="PackedScene" uid="uid://iwe0dgurkgnv" path="res://scenes/Logo.tscn" id="2_56g5u"]
 [ext_resource type="Texture2D" uid="uid://bgr167x0y3nsy" path="res://assets/CutsceneAssets/verystart/epicsky1-1.png (1).png" id="2_ro0we"]
 [ext_resource type="Texture2D" uid="uid://xnydvgg40e1s" path="res://assets/CutsceneAssets/verystart/CompleteVan-16.png.png" id="2_sy343"]
 [ext_resource type="Texture2D" uid="uid://qxkf820mgdxc" path="res://assets/CutsceneAssets/verystart/epicsky1-1.png (2).png" id="3_oufdl"]
@@ -12,13 +13,24 @@
 [ext_resource type="Texture2D" uid="uid://bgg25t3xmcqoe" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallaxcloud1.png" id="4_56g5u"]
 [ext_resource type="Texture2D" uid="uid://d1rv3isiukjds" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallax-1.png (1).png" id="5_hgxqt"]
 [ext_resource type="PackedScene" uid="uid://ckpln1b8qn78w" path="res://assets/CutsceneAssets/Zombie.tscn" id="11_62yp1"]
+[ext_resource type="Texture2D" uid="uid://cfwv32hn4v6i3" path="res://assets/CutsceneAssets/verystart/Cutscene Background-1.png.png" id="14_62yp1"]
+[ext_resource type="PackedScene" uid="uid://d2itw4gvnoj3r" path="res://scenes/satelit.tscn" id="15_qkqwp"]
+[ext_resource type="Texture2D" uid="uid://cftpyvycsyaso" path="res://assets/CutsceneAssets/verystart/CompleteVanWithBlueprints-23.png (1).png" id="16_0tumt"]
+[ext_resource type="Texture2D" uid="uid://bk0wagylhely" path="res://assets/CutsceneAssets/verystart/CompleteVanWithBlueprints-27.png.png" id="17_8ksma"]
+[ext_resource type="Texture2D" uid="uid://b4n4ydiflyma1" path="res://assets/CutsceneAssets/verystart/CompleteVanWithBlueprints-28.png.png" id="18_2dsno"]
+[ext_resource type="Texture2D" uid="uid://b360ltgfx3o16" path="res://assets/CutsceneAssets/verystart/CompleteVanWithBlueprints-29.png.png" id="19_hsgyu"]
+[ext_resource type="Texture2D" uid="uid://duaxw033utwjf" path="res://assets/CutsceneAssets/verystart/Zombieblue.png" id="20_hsgyu"]
+[ext_resource type="Texture2D" uid="uid://dyi1d67vx0vx8" path="res://assets/CutsceneAssets/verystart/Humansblue.png" id="21_xst4u"]
+[ext_resource type="Texture2D" uid="uid://dc7dkyh0k6u7l" path="res://assets/CutsceneAssets/verystart/Black.png" id="22_1v3mb"]
+[ext_resource type="PackedScene" uid="uid://duplhl8u5qmps" path="res://scenes/dialogue_box.tscn" id="22_l48q6"]
+[ext_resource type="Script" uid="uid://dqr050wikffa4" path="res://scripts/dialogue_line.gd.gd" id="23_1v3mb"]
 
 [sub_resource type="Animation" id="Animation_eunr4"]
 resource_name = "CityOrientation"
 
 [sub_resource type="Animation" id="Animation_0u8eh"]
 resource_name = "EmployeeOrientation"
-length = 16.066668
+length = 44.066666
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -62,10 +74,10 @@ tracks/3/path = NodePath("Camera2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 2.98, 5.02, 9.533334, 10.166667, 10.5, 13.033334, 14.21, 14.9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 2.98, 5.02, 9.533334, 10.166667, 11.633333, 13, 13.7, 20.179998, 21.343332, 22.033333, 23.433332, 35.1, 36.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-382, -212), Vector2(-4, 210), Vector2(0, 0), Vector2(27, -8), Vector2(27, -8), Vector2(200, -8), Vector2(595, -327), Vector2(865, -426), Vector2(595, -660)]
+"values": [Vector2(-382, -212), Vector2(-4, 210), Vector2(0, 0), Vector2(27, -8), Vector2(27, -8), Vector2(200, -18), Vector2(595, -327), Vector2(1161, -342), Vector2(1161, -342), Vector2(865, -426), Vector2(595, -200), Vector2(520, -720), Vector2(520, -720), Vector2(623, -720)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -74,10 +86,10 @@ tracks/4/path = NodePath("Camera2D:zoom")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(3.0333333, 5.1666665, 8.9, 9.533334, 10.6, 13.1, 14.48, 14.9),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(3.0333333, 5.1666665, 8.9, 9.533334, 10.6, 13.7, 21.2, 22.4, 23.433332, 24),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.61, 0.61), Vector2(13, 13), Vector2(13, 13), Vector2(1, 1), Vector2(1, 1), Vector2(3, 3)]
+"values": [Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.61, 0.61), Vector2(13, 13), Vector2(13, 13), Vector2(1, 1), Vector2(1, 1), Vector2(3, 3), Vector2(3, 3), Vector2(11, 11)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -174,6 +186,471 @@ tracks/12/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(62.999996, -23), Vector2(62.999996, -36)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Epicsky12_png:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(9.599999, 13.2, 20.179998, 22.103333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(727, -513), Vector2(319, -513), Vector2(250, -513), Vector2(584, -513)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Epicsky11_png(3):position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.35999998, 20.159998, 21.81),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(376, -512), Vector2(289, -512), Vector2(383, -512)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Parallax/AnimatedSprite2D:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(23.933332),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Parallax/AnimatedSprite2D:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(10.933333, 23.9, 24.133331),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(597, -742), Vector2(662.00006, -743), Vector2(582, -753)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Parallax/AnimatedSprite2D:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(10.833333, 23.939999, 24.166666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-1.1329819, 3.577925, 0.0]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Parallax/AnimatedSprite2D:scale")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(22.599998, 24.166666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(2, 2)]
+}
+tracks/19/type = "method"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Parallax/AnimatedSprite2D")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(24.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_special"
+}]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("CutsceneBackground1_png:visible")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(28.33, 28.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("CompleteVanWithBlueprints23_png(1):position")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(28.566668, 29.685148, 30.17515),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(494, -716), Vector2(494, -716), Vector2(492, -685)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("CompleteVanWithBlueprints23_png(1):visible")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(28.33, 28.733334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Satelit:position")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(28.633333, 29.633333, 30.066668, 31.099997),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(494, -716), Vector2(494, -716), Vector2(494, -724), Vector2(515, -725)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Satelit:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(28.33, 28.766668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Satelit:rotation")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(28.74515, 30.1, 31.099997),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, -1.5707963267948966]
+}
+tracks/26/type = "method"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Satelit")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(31.541517, 31.933332),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play_go"
+}, {
+"args": [],
+"method": &"_on_animation_finished"
+}]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("Sun:visible")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(32.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("Laser:visible")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(34.566666),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("CompleteVanWithBlueprints29_png:position")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(33.800003),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(513, -733)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("CompleteVanWithBlueprints29_png:visible")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(34.233604),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("CompleteVanWithBlueprints29_png:rotation")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(33.840004, 34.4, 34.550003),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.4895482, 0.3141592653589793]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Laser:scale")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(34.553062, 35.01306),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.1, 0.1), Vector2(0.3, 0.3)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("Laser:position")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(34.57306, 35.01306),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(557, -718), Vector2(597, -714)]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Sun:scale")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(32.53306, 32.803062),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.02, 0.02), Vector2(0.05, 0.05)]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("CutsceneBackground1_png2:visible")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(35.180008),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Zombieblue:scale")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(35.840004),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Zombieblue:position")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(35.571945, 36.433617),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(800, -659), Vector2(658, -659)]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Zombieblue:visible")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(35.60028),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Humansblue:position")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(36.501945, 37.30195, 37.46695),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(655, -590), Vector2(655, -667), Vector2(655, -662)]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Humansblue:visible")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(36.800278),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/41/type = "method"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("DialogueBox")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(2.3333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_all"
+}]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Black:visible")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(43.666668, 43.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Zombieblue2:visible")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(38.815),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Zombieblue3:visible")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(38.833332),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Zombieblue2:position")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(38.505, 39.105),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(800, -679), Vector2(649, -677)]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Zombieblue3:position")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(38.505, 39.105),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(800, -647), Vector2(730, -647)]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Laser3:visible")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(40.015),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/48/type = "value"
+tracks/48/imported = false
+tracks/48/enabled = true
+tracks/48/path = NodePath("Laser4:visible")
+tracks/48/interp = 1
+tracks/48/loop_wrap = true
+tracks/48/keys = {
+"times": PackedFloat32Array(40.015),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/49/type = "value"
+tracks/49/imported = false
+tracks/49/enabled = true
+tracks/49/path = NodePath("Laser3:position")
+tracks/49/interp = 1
+tracks/49/loop_wrap = true
+tracks/49/keys = {
+"times": PackedFloat32Array(40.015, 40.645, 40.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(662, -750), Vector2(662, -710), Vector2(662.00006, -713)]
+}
+tracks/50/type = "value"
+tracks/50/imported = false
+tracks/50/enabled = true
+tracks/50/path = NodePath("Laser4:position")
+tracks/50/interp = 1
+tracks/50/loop_wrap = true
+tracks/50/keys = {
+"times": PackedFloat32Array(40.015, 40.655, 40.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(593, -690), Vector2(593, -750.5), Vector2(593, -750)]
 }
 
 [sub_resource type="Animation" id="Animation_pgprn"]
@@ -334,6 +811,426 @@ tracks/12/keys = {
 "update": 0,
 "values": [Vector2(62.999996, -23)]
 }
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Epicsky12_png:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(727, -513)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("Epicsky11_png(3):position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(376, -512)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("Parallax/AnimatedSprite2D:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("Parallax/AnimatedSprite2D:position")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(597, -742)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("Parallax/AnimatedSprite2D:rotation")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.1329819]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("Parallax/AnimatedSprite2D:scale")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("CutsceneBackground1_png:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("CompleteVanWithBlueprints23_png(1):position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(487, -716)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("CompleteVanWithBlueprints23_png(1):visible")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("Satelit:position")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(487, -716)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("Satelit:visible")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("Satelit:rotation")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("Sun:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("Laser:visible")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("CompleteVanWithBlueprints29_png:position")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(513, -733)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("CompleteVanWithBlueprints29_png:visible")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("CompleteVanWithBlueprints29_png:rotation")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("Laser:scale")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.1, 0.1)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("Laser:position")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(597, -714)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("Sun:scale")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.05, 0.05)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("CutsceneBackground1_png2:visible")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("Zombieblue:scale")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/35/type = "value"
+tracks/35/imported = false
+tracks/35/enabled = true
+tracks/35/path = NodePath("Zombieblue:position")
+tracks/35/interp = 1
+tracks/35/loop_wrap = true
+tracks/35/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(658, -659)]
+}
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = true
+tracks/36/path = NodePath("Zombieblue:visible")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("Humansblue:position")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(655, -662)]
+}
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = true
+tracks/38/path = NodePath("Humansblue:visible")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("Black:visible")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/40/type = "value"
+tracks/40/imported = false
+tracks/40/enabled = true
+tracks/40/path = NodePath("Zombieblue2:visible")
+tracks/40/interp = 1
+tracks/40/loop_wrap = true
+tracks/40/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/41/type = "value"
+tracks/41/imported = false
+tracks/41/enabled = true
+tracks/41/path = NodePath("Zombieblue3:visible")
+tracks/41/interp = 1
+tracks/41/loop_wrap = true
+tracks/41/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/42/type = "value"
+tracks/42/imported = false
+tracks/42/enabled = true
+tracks/42/path = NodePath("Zombieblue2:position")
+tracks/42/interp = 1
+tracks/42/loop_wrap = true
+tracks/42/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(731, -679)]
+}
+tracks/43/type = "value"
+tracks/43/imported = false
+tracks/43/enabled = true
+tracks/43/path = NodePath("Zombieblue3:position")
+tracks/43/interp = 1
+tracks/43/loop_wrap = true
+tracks/43/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(730, -647)]
+}
+tracks/44/type = "value"
+tracks/44/imported = false
+tracks/44/enabled = true
+tracks/44/path = NodePath("Laser3:visible")
+tracks/44/interp = 1
+tracks/44/loop_wrap = true
+tracks/44/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/45/type = "value"
+tracks/45/imported = false
+tracks/45/enabled = true
+tracks/45/path = NodePath("Laser4:visible")
+tracks/45/interp = 1
+tracks/45/loop_wrap = true
+tracks/45/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/46/type = "value"
+tracks/46/imported = false
+tracks/46/enabled = true
+tracks/46/path = NodePath("Laser3:position")
+tracks/46/interp = 1
+tracks/46/loop_wrap = true
+tracks/46/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(662.00006, -713)]
+}
+tracks/47/type = "value"
+tracks/47/imported = false
+tracks/47/enabled = true
+tracks/47/path = NodePath("Laser4:position")
+tracks/47/interp = 1
+tracks/47/loop_wrap = true
+tracks/47/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(593, -750)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_eunr4"]
 _data = {
@@ -344,6 +1241,52 @@ _data = {
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pxlae"]
 distance = -18.0
+
+[sub_resource type="Resource" id="Resource_hsgyu"]
+script = ExtResource("23_1v3mb")
+seconds = 3.0
+text = "The world wasnt always this way."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_l48q6"]
+script = ExtResource("23_1v3mb")
+seconds = 5.0
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_1v3mb"]
+script = ExtResource("23_1v3mb")
+seconds = 6.0
+text = "Now, we are disconnected, the horrors have taken our cities."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_30b0h"]
+script = ExtResource("23_1v3mb")
+seconds = 3.0
+text = "But the few of us left have evolved even stronger."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_x2jc5"]
+script = ExtResource("23_1v3mb")
+seconds = 10.0
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_aqie8"]
+script = ExtResource("23_1v3mb")
+seconds = 10.0
+text = "Project Z-Beam was a weapons program to harness the sun, and save humanity."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_e2pll"]
+script = ExtResource("23_1v3mb")
+seconds = 7.0
+text = "The only problem is moving the light, so humanity had a need for a laser delivery service."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_ojd4r"]
+script = ExtResource("23_1v3mb")
+seconds = 7.0
+text = "Thats where I come in."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [node name="Node2D" type="Node2D" unique_id=1406974842]
 
@@ -365,10 +1308,10 @@ autoscroll = Vector2(-1, 0)
 position = Vector2(0, -249)
 texture = ExtResource("1_3wfwd")
 
-[node name="CompleteVan16_png" type="Sprite2D" parent="Parallax" unique_id=413792828]
-position = Vector2(545, -743)
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("2_sy343")
+[node name="AnimatedSprite2D" parent="Parallax" unique_id=283107340 instance=ExtResource("2_56g5u")]
+visible = false
+position = Vector2(597, -742)
+rotation = -1.1329819
 
 [node name="Parallax2D3" type="Parallax2D" parent="Parallax" unique_id=1011355890]
 texture_filter = 1
@@ -407,9 +1350,25 @@ texture = ExtResource("4_56g5u")
 position = Vector2(376, -512)
 texture = ExtResource("1_oufdl")
 
+[node name="CompleteVan16_png" type="Sprite2D" parent="Epicsky11_png(3)" unique_id=635741913]
+position = Vector2(111, -204)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_sy343")
+
+[node name="Area2D4" parent="Epicsky11_png(3)" unique_id=1853806185 instance=ExtResource("11_62yp1")]
+position = Vector2(792, 443)
+
 [node name="Epicsky12_png" type="Sprite2D" parent="." unique_id=1855205865]
 position = Vector2(727, -513)
 texture = ExtResource("2_0u8eh")
+
+[node name="Area2D" parent="Epicsky12_png" unique_id=836688025 instance=ExtResource("11_62yp1")]
+position = Vector2(738.15625, 470.00003)
+scale = Vector2(0.1, 0.1)
+
+[node name="Area2D2" parent="Epicsky12_png" unique_id=97415462 instance=ExtResource("11_62yp1")]
+position = Vector2(1143.1563, 390)
+scale = Vector2(0.3, 0.3)
 
 [node name="Epicsky11_png" type="Sprite2D" parent="." unique_id=1110795498]
 z_index = 3
@@ -428,13 +1387,15 @@ texture = ExtResource("3_oufdl")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=509049818]
 position = Vector2(-382, -212)
 
-[node name="Area2D" parent="." unique_id=1853806185 instance=ExtResource("11_62yp1")]
+[node name="Area2D" parent="." unique_id=1609073033 instance=ExtResource("11_62yp1")]
 z_index = 2
 position = Vector2(84, 7.0000005)
 scale = Vector2(0.1, 0.1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1583438348]
-position = Vector2(13, 0)
+[node name="Area2D4" type="StaticBody2D" parent="." unique_id=965916826]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4" unique_id=1583438348]
+position = Vector2(491, -714)
 shape = SubResource("WorldBoundaryShape2D_pxlae")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=711539581]
@@ -457,3 +1418,92 @@ texture = ExtResource("5_hgxqt")
 [node name="Area2D3" parent="." unique_id=94621032 instance=ExtResource("11_62yp1")]
 position = Vector2(526, 8.999998)
 scale = Vector2(0.1, 0.1)
+
+[node name="CutsceneBackground1_png" type="Sprite2D" parent="." unique_id=989701099]
+visible = false
+position = Vector2(519.99994, -720)
+scale = Vector2(0.055, 0.055)
+texture = ExtResource("14_62yp1")
+
+[node name="Satelit" parent="." unique_id=2068403832 instance=ExtResource("15_qkqwp")]
+visible = false
+position = Vector2(487, -716)
+scale = Vector2(0.08, 0.08)
+
+[node name="CompleteVanWithBlueprints23_png(1)" type="Sprite2D" parent="." unique_id=1499129054]
+visible = false
+position = Vector2(487, -716)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("16_0tumt")
+
+[node name="Sun" type="Sprite2D" parent="." unique_id=1169381735]
+visible = false
+position = Vector2(482, -721)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("17_8ksma")
+
+[node name="CutsceneBackground1_png2" type="Sprite2D" parent="." unique_id=1357219842]
+visible = false
+position = Vector2(623, -720)
+rotation = -3.1415925
+scale = Vector2(0.055, 0.055)
+texture = ExtResource("14_62yp1")
+
+[node name="Laser" type="Sprite2D" parent="." unique_id=1806247150]
+visible = false
+position = Vector2(597, -714)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("18_2dsno")
+
+[node name="Laser3" type="Sprite2D" parent="." unique_id=266082841]
+visible = false
+position = Vector2(662.00006, -713)
+rotation = 1.5707964
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("18_2dsno")
+
+[node name="Laser4" type="Sprite2D" parent="." unique_id=1122261847]
+visible = false
+position = Vector2(593, -750)
+rotation = -1.5707964
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("18_2dsno")
+
+[node name="CompleteVanWithBlueprints29_png" type="Sprite2D" parent="." unique_id=1080268197]
+visible = false
+position = Vector2(513, -733)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("19_hsgyu")
+
+[node name="Zombieblue2" type="Sprite2D" parent="." unique_id=459721661]
+visible = false
+position = Vector2(731, -679)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_hsgyu")
+
+[node name="Zombieblue" type="Sprite2D" parent="." unique_id=1636969845]
+visible = false
+position = Vector2(658, -659)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_hsgyu")
+
+[node name="Zombieblue3" type="Sprite2D" parent="." unique_id=1849120452]
+visible = false
+position = Vector2(730, -647)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_hsgyu")
+
+[node name="Humansblue" type="Sprite2D" parent="." unique_id=596515362]
+visible = false
+position = Vector2(655, -662)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("21_xst4u")
+
+[node name="Black" type="Sprite2D" parent="." unique_id=901959224]
+visible = false
+position = Vector2(640, -716)
+texture = ExtResource("22_1v3mb")
+
+[node name="DialogueBox" parent="." unique_id=920493074 instance=ExtResource("22_l48q6")]
+lines = Array[ExtResource("23_1v3mb")]([SubResource("Resource_hsgyu"), SubResource("Resource_l48q6"), SubResource("Resource_1v3mb"), SubResource("Resource_30b0h"), SubResource("Resource_x2jc5"), SubResource("Resource_aqie8"), SubResource("Resource_e2pll"), SubResource("Resource_ojd4r")])
+seconds_per_line = 7.0
