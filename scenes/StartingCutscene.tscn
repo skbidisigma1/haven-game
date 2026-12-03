@@ -25,22 +25,19 @@
 [sub_resource type="Resource" id="Resource_0gg0b"]
 script = ExtResource("10_ajdlv")
 portrait = ExtResource("11_ktgd5")
-seconds = 1.55
-text = "Quiet roads today. Better call the client."
+text = "Roads are qiueter now, more bodies than humans. I'd better check on the client, I'm late for the next cleanout."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_ktgd5"]
 script = ExtResource("10_ajdlv")
 portrait = ExtResource("12_2gool")
-seconds = 2.35
-text = "A researcher is trapped inside. I need that building cleared."
+text = "fzz... shzt...  Who the!? Oh, executive filth janitor. I have 7 researchers currently trapped in the building you were supposed to clean an hour ago! Do not test my patience."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_ur7ip"]
 script = ExtResource("10_ajdlv")
 portrait = ExtResource("11_ktgd5")
-seconds = 1.85
-text = "Be there shortly. I ran into a little traffic."
+text = "Yada Yada I can barely hear you through that stuck up mask, your researchers can wait. I ran into... traffic en route, be there shortly"
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_qf8jl"]
@@ -413,8 +410,7 @@ position = Vector2(3101, -114)
 
 [node name="DialogueBox" parent="." unique_id=920493074 instance=ExtResource("11_pejgv")]
 lines = Array[ExtResource("10_ajdlv")]([])
-seconds_per_line = 3.0
-letters_per_second = 55.0
+seconds_per_line = 7.0
 
 [node name="SkipLayer" type="CanvasLayer" parent="."]
 

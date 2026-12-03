@@ -1,8 +1,6 @@
 extends Node2D
 
 const ROAD_ZOMBIE = preload("res://assets/CutsceneAssets/Zombie.tscn")
-# Give the cutscene cue its next beat as the wipe takes over.
-const SHORT_EXIT_HOLD := 0.2
 
 @onready var truck: CharacterBody2D = $CharacterBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -36,8 +34,6 @@ func _ready() -> void:
 	skip.theme = UIStyle.theme()
 	skip.pressed.connect(finish_cutscene)
 	MusicPlayer.play_cutscene()
-	# The first radio call plays over the drive instead of holding up the ramp.
-	if pre_level == 0: dialogue_box.play_all()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("skip"):
@@ -46,11 +42,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_dialogue_finished() -> void:
 	if ending: return
-	if pre_level in [0, 4, 9]:
-		animation_player.play("Finale")
-	else:
-		await get_tree().create_timer(SHORT_EXIT_HOLD).timeout
-		finish_cutscene()
+	animation_player.play("Finale")
 	
 # How far ahead of the truck the building appears.
 @export var building_ahead: float = 2000.0
