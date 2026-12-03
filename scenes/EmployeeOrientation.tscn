@@ -32,7 +32,7 @@ resource_name = "CityOrientation"
 
 [sub_resource type="Animation" id="Animation_0u8eh"]
 resource_name = "EmployeeOrientation"
-length = 17.011333
+length = 50.033333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -40,7 +40,7 @@ tracks/0/path = NodePath("Epicsky11_png:offset")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.011333),
+"times": PackedFloat32Array(0.0333333),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
@@ -52,7 +52,7 @@ tracks/1/path = NodePath("Epicsky11_png(1):position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1.0132, 1.7068, 2.89),
+"times": PackedFloat32Array(0, 2.98, 5.02, 8.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(80, 394), Vector2(84, 132), Vector2(84, 132)]
@@ -64,7 +64,7 @@ tracks/2/path = NodePath("Epicsky11_png(2):position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 1.0132, 1.7068, 2.4582, 2.5364, 2.6418, 2.72, 2.788),
+"times": PackedFloat32Array(0, 2.98, 5.02, 7.23, 7.46, 7.77, 8, 8.2),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(80, 394), Vector2(84, 132), Vector2(84, 132), Vector2(92, 110.999985), Vector2(92, 110.999985), Vector2(99.00001, 41), Vector2(-210, 379.00006)]
@@ -76,7 +76,7 @@ tracks/3/path = NodePath("Camera2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 1.0132, 1.7068, 3.241334, 3.456667, 3.955333, 4.42, 4.658, 6.861199, 7.256733, 7.491333, 7.967333, 11.934, 12.274),
+"times": PackedFloat32Array(0, 2.98, 5.02, 9.533334, 10.166667, 11.633333, 13, 13.7, 20.179998, 21.343332, 22.033333, 23.433332, 35.1, 36.1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(-382, -212), Vector2(-4, 210), Vector2(0, 0), Vector2(27, -8), Vector2(27, -8), Vector2(200, -18), Vector2(595, -327), Vector2(1161, -342), Vector2(1161, -342), Vector2(865, -426), Vector2(595, -200), Vector2(520, -720), Vector2(520, -720), Vector2(623, -720)]
@@ -88,7 +88,7 @@ tracks/4/path = NodePath("Camera2D:zoom")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(1.031333, 1.756667, 3.026, 3.241334, 3.604, 4.658, 7.208, 7.616, 7.967333, 8.16),
+"times": PackedFloat32Array(3.0333333, 5.1666665, 8.9, 9.533334, 10.6, 13.7, 21.2, 22.4, 23.433332, 24),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.8, 0.8), Vector2(0.61, 0.61), Vector2(13, 13), Vector2(13, 13), Vector2(1, 1), Vector2(1, 1), Vector2(3, 3), Vector2(3, 3), Vector2(11, 11)]
@@ -100,7 +100,7 @@ tracks/5/path = NodePath("Epicsky11_png(2):rotation")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(2.4582, 2.5398, 2.6418, 2.731334, 2.799334),
+"times": PackedFloat32Array(7.23, 7.47, 7.77, 8.033334, 8.233334),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [0.0, -0.111899875, -0.111899875, -1.9128808601857852, -2.7332015]
@@ -112,7 +112,7 @@ tracks/6/path = NodePath("Epicsky11_png(1):skew")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(2.89),
+"times": PackedFloat32Array(8.5),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
@@ -124,7 +124,7 @@ tracks/7/path = NodePath("Epicsky11_png(1):rotation")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
-"times": PackedFloat32Array(2.8968),
+"times": PackedFloat32Array(8.52),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [0.0]
@@ -136,7 +136,7 @@ tracks/8/path = NodePath("Epicsky11_png:position")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0, 1.0132, 3.2062),
+"times": PackedFloat32Array(0, 2.98, 9.43),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(-10, 0), Vector2(11, -4)]
@@ -148,7 +148,7 @@ tracks/9/path = NodePath("Epicsky11_png:visible")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(3.3048),
+"times": PackedFloat32Array(9.72),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
@@ -160,7 +160,7 @@ tracks/10/path = NodePath("Epicsky11_png(1):visible")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(3.3048),
+"times": PackedFloat32Array(9.72),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
@@ -172,7 +172,7 @@ tracks/11/path = NodePath("Epicsky11_png(2):visible")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(3.3048),
+"times": PackedFloat32Array(9.72),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
@@ -184,7 +184,7 @@ tracks/12/path = NodePath("Sprite2D:position")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(3.3116, 3.4578),
+"times": PackedFloat32Array(9.74, 10.17),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(62.999996, -23), Vector2(62.999996, -36)]
@@ -196,7 +196,7 @@ tracks/13/path = NodePath("Epicsky12_png:position")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(3.264, 4.488, 6.861199, 7.515133),
+"times": PackedFloat32Array(9.599999, 13.2, 20.179998, 22.103333),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(727, -513), Vector2(319, -513), Vector2(250, -513), Vector2(584, -513)]
@@ -208,7 +208,7 @@ tracks/14/path = NodePath("Epicsky11_png(3):position")
 tracks/14/interp = 1
 tracks/14/loop_wrap = true
 tracks/14/keys = {
-"times": PackedFloat32Array(0.1224, 6.854399, 7.4154),
+"times": PackedFloat32Array(0.35999998, 20.159998, 21.81),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(376, -512), Vector2(289, -512), Vector2(383, -512)]
@@ -220,7 +220,7 @@ tracks/15/path = NodePath("Parallax/AnimatedSprite2D:visible")
 tracks/15/interp = 1
 tracks/15/loop_wrap = true
 tracks/15/keys = {
-"times": PackedFloat32Array(8.137333),
+"times": PackedFloat32Array(23.933332),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -232,7 +232,7 @@ tracks/16/path = NodePath("Parallax/AnimatedSprite2D:position")
 tracks/16/interp = 1
 tracks/16/loop_wrap = true
 tracks/16/keys = {
-"times": PackedFloat32Array(3.717333, 8.126, 8.205333),
+"times": PackedFloat32Array(10.933333, 23.9, 24.133331),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(597, -742), Vector2(662.00006, -743), Vector2(582, -753)]
@@ -244,7 +244,7 @@ tracks/17/path = NodePath("Parallax/AnimatedSprite2D:rotation")
 tracks/17/interp = 1
 tracks/17/loop_wrap = true
 tracks/17/keys = {
-"times": PackedFloat32Array(3.683333, 8.1396, 8.216666),
+"times": PackedFloat32Array(10.833333, 23.939999, 24.166666),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [-1.1329819, 3.577925, 0.0]
@@ -256,7 +256,7 @@ tracks/18/path = NodePath("Parallax/AnimatedSprite2D:scale")
 tracks/18/interp = 1
 tracks/18/loop_wrap = true
 tracks/18/keys = {
-"times": PackedFloat32Array(7.683999, 8.216666),
+"times": PackedFloat32Array(22.599998, 24.166666),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(2, 2)]
@@ -268,7 +268,7 @@ tracks/19/path = NodePath("Parallax/AnimatedSprite2D")
 tracks/19/interp = 1
 tracks/19/loop_wrap = true
 tracks/19/keys = {
-"times": PackedFloat32Array(8.296),
+"times": PackedFloat32Array(24.4),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -282,7 +282,7 @@ tracks/20/path = NodePath("CutsceneBackground1_png:visible")
 tracks/20/interp = 1
 tracks/20/loop_wrap = true
 tracks/20/keys = {
-"times": PackedFloat32Array(9.6322, 9.758),
+"times": PackedFloat32Array(28.33, 28.7),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -294,7 +294,7 @@ tracks/21/path = NodePath("CompleteVanWithBlueprints23_png(1):position")
 tracks/21/interp = 1
 tracks/21/loop_wrap = true
 tracks/21/keys = {
-"times": PackedFloat32Array(9.712667, 10.09295, 10.259551),
+"times": PackedFloat32Array(28.566668, 29.685148, 30.17515),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(494, -716), Vector2(494, -716), Vector2(492, -685)]
@@ -306,7 +306,7 @@ tracks/22/path = NodePath("CompleteVanWithBlueprints23_png(1):visible")
 tracks/22/interp = 1
 tracks/22/loop_wrap = true
 tracks/22/keys = {
-"times": PackedFloat32Array(9.6322, 9.769334),
+"times": PackedFloat32Array(28.33, 28.733334),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -318,7 +318,7 @@ tracks/23/path = NodePath("Satelit:position")
 tracks/23/interp = 1
 tracks/23/loop_wrap = true
 tracks/23/keys = {
-"times": PackedFloat32Array(9.735333, 10.075333, 10.222667, 10.573999),
+"times": PackedFloat32Array(28.633333, 29.633333, 30.066668, 31.099997),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(494, -716), Vector2(494, -716), Vector2(494, -724), Vector2(515, -725)]
@@ -330,7 +330,7 @@ tracks/24/path = NodePath("Satelit:visible")
 tracks/24/interp = 1
 tracks/24/loop_wrap = true
 tracks/24/keys = {
-"times": PackedFloat32Array(9.6322, 9.780667),
+"times": PackedFloat32Array(28.33, 28.766668),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -342,7 +342,7 @@ tracks/25/path = NodePath("Satelit:rotation")
 tracks/25/interp = 1
 tracks/25/loop_wrap = true
 tracks/25/keys = {
-"times": PackedFloat32Array(9.773351, 10.234, 10.573999),
+"times": PackedFloat32Array(28.74515, 30.1, 31.099997),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.0, -1.5707963267948966]
@@ -354,7 +354,7 @@ tracks/26/path = NodePath("Satelit")
 tracks/26/interp = 1
 tracks/26/loop_wrap = true
 tracks/26/keys = {
-"times": PackedFloat32Array(10.724116, 10.857333),
+"times": PackedFloat32Array(31.541517, 31.933332),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -371,7 +371,7 @@ tracks/27/path = NodePath("Sun:visible")
 tracks/27/interp = 1
 tracks/27/loop_wrap = true
 tracks/27/keys = {
-"times": PackedFloat32Array(11.05),
+"times": PackedFloat32Array(32.5),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -383,7 +383,7 @@ tracks/28/path = NodePath("Laser:visible")
 tracks/28/interp = 1
 tracks/28/loop_wrap = true
 tracks/28/keys = {
-"times": PackedFloat32Array(11.752666),
+"times": PackedFloat32Array(34.566666),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -395,7 +395,7 @@ tracks/29/path = NodePath("CompleteVanWithBlueprints29_png:position")
 tracks/29/interp = 1
 tracks/29/loop_wrap = true
 tracks/29/keys = {
-"times": PackedFloat32Array(11.492001),
+"times": PackedFloat32Array(33.800003),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(513, -733)]
@@ -407,7 +407,7 @@ tracks/30/path = NodePath("CompleteVanWithBlueprints29_png:visible")
 tracks/30/interp = 1
 tracks/30/loop_wrap = true
 tracks/30/keys = {
-"times": PackedFloat32Array(11.639425),
+"times": PackedFloat32Array(34.233604),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -419,7 +419,7 @@ tracks/31/path = NodePath("CompleteVanWithBlueprints29_png:rotation")
 tracks/31/interp = 1
 tracks/31/loop_wrap = true
 tracks/31/keys = {
-"times": PackedFloat32Array(11.505601, 11.696, 11.747001),
+"times": PackedFloat32Array(33.840004, 34.4, 34.550003),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [0.0, 0.4895482, 0.3141592653589793]
@@ -431,7 +431,7 @@ tracks/32/path = NodePath("Laser:scale")
 tracks/32/interp = 1
 tracks/32/loop_wrap = true
 tracks/32/keys = {
-"times": PackedFloat32Array(11.748041, 11.90444),
+"times": PackedFloat32Array(34.553062, 35.01306),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0.1, 0.1), Vector2(0.3, 0.3)]
@@ -443,7 +443,7 @@ tracks/33/path = NodePath("Laser:position")
 tracks/33/interp = 1
 tracks/33/loop_wrap = true
 tracks/33/keys = {
-"times": PackedFloat32Array(11.75484, 11.90444),
+"times": PackedFloat32Array(34.57306, 35.01306),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(557, -718), Vector2(597, -714)]
@@ -455,7 +455,7 @@ tracks/34/path = NodePath("Sun:scale")
 tracks/34/interp = 1
 tracks/34/loop_wrap = true
 tracks/34/keys = {
-"times": PackedFloat32Array(11.06124, 11.153041),
+"times": PackedFloat32Array(32.53306, 32.803062),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0.02, 0.02), Vector2(0.05, 0.05)]
@@ -467,7 +467,7 @@ tracks/35/path = NodePath("CutsceneBackground1_png2:visible")
 tracks/35/interp = 1
 tracks/35/loop_wrap = true
 tracks/35/keys = {
-"times": PackedFloat32Array(11.961203),
+"times": PackedFloat32Array(35.180008),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -479,7 +479,7 @@ tracks/36/path = NodePath("Zombieblue:scale")
 tracks/36/interp = 1
 tracks/36/loop_wrap = true
 tracks/36/keys = {
-"times": PackedFloat32Array(12.185601),
+"times": PackedFloat32Array(35.840004),
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0.5, 0.5)]
@@ -491,7 +491,7 @@ tracks/37/path = NodePath("Zombieblue:position")
 tracks/37/interp = 1
 tracks/37/loop_wrap = true
 tracks/37/keys = {
-"times": PackedFloat32Array(12.094461, 12.38743),
+"times": PackedFloat32Array(35.571945, 36.433617),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(800, -659), Vector2(658, -659)]
@@ -503,7 +503,7 @@ tracks/38/path = NodePath("Zombieblue:visible")
 tracks/38/interp = 1
 tracks/38/loop_wrap = true
 tracks/38/keys = {
-"times": PackedFloat32Array(12.104095),
+"times": PackedFloat32Array(35.60028),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -515,7 +515,7 @@ tracks/39/path = NodePath("Humansblue:position")
 tracks/39/interp = 1
 tracks/39/loop_wrap = true
 tracks/39/keys = {
-"times": PackedFloat32Array(12.410661, 12.682663, 12.738763),
+"times": PackedFloat32Array(36.501945, 37.30195, 37.46695),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(655, -590), Vector2(655, -667), Vector2(655, -662)]
@@ -527,7 +527,7 @@ tracks/40/path = NodePath("Humansblue:visible")
 tracks/40/interp = 1
 tracks/40/loop_wrap = true
 tracks/40/keys = {
-"times": PackedFloat32Array(12.512095),
+"times": PackedFloat32Array(36.800278),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -539,7 +539,7 @@ tracks/41/path = NodePath("DialogueBox")
 tracks/41/interp = 1
 tracks/41/loop_wrap = true
 tracks/41/keys = {
-"times": PackedFloat32Array(0.793333),
+"times": PackedFloat32Array(2.3333333),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -553,7 +553,7 @@ tracks/42/path = NodePath("Black:visible")
 tracks/42/interp = 1
 tracks/42/loop_wrap = true
 tracks/42/keys = {
-"times": PackedFloat32Array(15.510234, 15.589568),
+"times": PackedFloat32Array(45.618336, 45.85167),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -565,7 +565,7 @@ tracks/43/path = NodePath("Zombieblue2:visible")
 tracks/43/interp = 1
 tracks/43/loop_wrap = true
 tracks/43/keys = {
-"times": PackedFloat32Array(13.860666),
+"times": PackedFloat32Array(40.766666),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -577,7 +577,7 @@ tracks/44/path = NodePath("Zombieblue3:visible")
 tracks/44/interp = 1
 tracks/44/loop_wrap = true
 tracks/44/keys = {
-"times": PackedFloat32Array(13.8669),
+"times": PackedFloat32Array(40.785),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -589,7 +589,7 @@ tracks/45/path = NodePath("Zombieblue2:position")
 tracks/45/interp = 1
 tracks/45/loop_wrap = true
 tracks/45/keys = {
-"times": PackedFloat32Array(13.755268, 13.959267),
+"times": PackedFloat32Array(40.45667, 41.056667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(800, -679), Vector2(649, -677)]
@@ -601,7 +601,7 @@ tracks/46/path = NodePath("Zombieblue3:position")
 tracks/46/interp = 1
 tracks/46/loop_wrap = true
 tracks/46/keys = {
-"times": PackedFloat32Array(13.755268, 13.959267),
+"times": PackedFloat32Array(40.45667, 41.056667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(800, -647), Vector2(730, -647)]
@@ -613,7 +613,7 @@ tracks/47/path = NodePath("Laser3:visible")
 tracks/47/interp = 1
 tracks/47/loop_wrap = true
 tracks/47/keys = {
-"times": PackedFloat32Array(14.268667),
+"times": PackedFloat32Array(41.966667),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -625,7 +625,7 @@ tracks/48/path = NodePath("Laser4:visible")
 tracks/48/interp = 1
 tracks/48/loop_wrap = true
 tracks/48/keys = {
-"times": PackedFloat32Array(14.268667),
+"times": PackedFloat32Array(41.966667),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -637,7 +637,7 @@ tracks/49/path = NodePath("Laser3:position")
 tracks/49/interp = 1
 tracks/49/loop_wrap = true
 tracks/49/keys = {
-"times": PackedFloat32Array(14.268667, 14.482868, 14.569568),
+"times": PackedFloat32Array(41.966667, 42.59667, 42.85167),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(662, -750), Vector2(662, -710), Vector2(662.00006, -713)]
@@ -649,7 +649,7 @@ tracks/50/path = NodePath("Laser4:position")
 tracks/50/interp = 1
 tracks/50/loop_wrap = true
 tracks/50/keys = {
-"times": PackedFloat32Array(14.268667, 14.486267, 14.569568),
+"times": PackedFloat32Array(41.966667, 42.606667, 42.85167),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(593, -690), Vector2(593, -750.5), Vector2(593, -750)]
@@ -661,7 +661,7 @@ tracks/51/path = NodePath(".")
 tracks/51/interp = 1
 tracks/51/loop_wrap = true
 tracks/51/keys = {
-"times": PackedFloat32Array(16.966),
+"times": PackedFloat32Array(49.9),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -1260,47 +1260,47 @@ distance = -18.0
 
 [sub_resource type="Resource" id="Resource_hsgyu"]
 script = ExtResource("23_1v3mb")
-seconds = 1.2
+seconds = 3.0
 text = "The world wasn't always this way."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_l48q6"]
 script = ExtResource("23_1v3mb")
-seconds = 0.9
+seconds = 5.0
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_1v3mb"]
 script = ExtResource("23_1v3mb")
-seconds = 2.0
+seconds = 6.0
 text = "Now, we are disconnected, the horrors have taken our cities."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_30b0h"]
 script = ExtResource("23_1v3mb")
-seconds = 1.5
+seconds = 3.0
 text = "But the few of us left have evolved even stronger."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_x2jc5"]
 script = ExtResource("23_1v3mb")
-seconds = 1.7
+seconds = 10.0
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_aqie8"]
 script = ExtResource("23_1v3mb")
-seconds = 3.3
+seconds = 10.0
 text = "Project Z-Beam was a weapons program to harness the sun, and save humanity."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_e2pll"]
 script = ExtResource("23_1v3mb")
-seconds = 3.1
+seconds = 7.0
 text = "The only problem is moving the light, so humanity had a need for a laser delivery service."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_ojd4r"]
 script = ExtResource("23_1v3mb")
-seconds = 1.8
+seconds = 7.0
 portrait = ExtResource("26_e2pll")
 text = "That's where I come in."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
@@ -1524,8 +1524,7 @@ texture = ExtResource("22_1v3mb")
 
 [node name="DialogueBox" parent="." unique_id=920493074 instance=ExtResource("22_l48q6")]
 lines = Array[ExtResource("23_1v3mb")]([SubResource("Resource_hsgyu"), SubResource("Resource_l48q6"), SubResource("Resource_1v3mb"), SubResource("Resource_30b0h"), SubResource("Resource_x2jc5"), SubResource("Resource_aqie8"), SubResource("Resource_e2pll"), SubResource("Resource_ojd4r")])
-seconds_per_line = 3.0
-letters_per_second = 65.0
+seconds_per_line = 7.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=558940748]
 
