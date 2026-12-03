@@ -18,11 +18,14 @@ const SLIDER_MARGIN := 32.0
 # Mouse wheel over a wall changes its length by this much, but never below WALL_MIN.
 const WALL_STEP := 24.0
 const WALL_MIN := 48.0
+const DECOR = preload("res://scenes/decoration.tscn")
 
 # The tray strip along the bottom: pieces are spread evenly between these, on this line.
 const TRAY_LEFT := 16.0
 const TRAY_RIGHT := 1136.0
 const TRAY_Y := 610.0
+var background := 0
+@onready var arena := $Board/Arena
 
 # The arena, gun and placed pieces. Drawn higher up the screen to make room for the tray,
 # but everything inside keeps normal level coordinates.
@@ -127,10 +130,14 @@ func _gui_input(event: InputEvent) -> void:
 					slider.slide_time = clampf(slider.slide_time + 0.5 * grow, 0.5, 10.0)
 					handles.queue_redraw()
 				else:
-					# Wheel over a wall: longer or shorter.
+					# Wheel over a wall: longer or shorter. Over a zombie or researcher: next skin.
 					var piece := _piece_at(event.position)
 					if piece is ObstacleWall:
 						_resize_wall(piece, grow)
+					elif piece is Target:
+						_next_style(piece, grow)
+					elif piece is Decoration:
+						piece.next_skin(grow)
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		_release(spot)
 	elif event is InputEventMouseMotion:
@@ -143,6 +150,9 @@ func _gui_input(event: InputEvent) -> void:
 # Keys act on whatever piece is under the mouse. (Keys typed into the name or hint
 # box never get here: the text box uses them up first.)
 func _unhandled_key_input(event: InputEvent) -> void:
+	if event.pressed and event.keycode == KEY_B:
+		_set_background(background + 1)
+		return
 	if not event.pressed or event.echo: return
 	var piece := _piece_at(get_global_mouse_position())
 	if piece == null: return
@@ -154,6 +164,16 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_X, KEY_DELETE, KEY_BACKSPACE:
 			piece.queue_free()
 			_refresh_laser()
+
+# Picks the background (wrapping around) and shows it.
+func _set_background(n: int) -> void:
+	background = posmod(n, arena.BACKGROUNDS.size())
+	arena.background = background
+
+	# Swaps a zombie or researcher to its next look (step -1 = previous), wrapping around.
+func _next_style(piece: Node2D, step: int = 1) -> void:
+	if piece is Target:
+		piece.set_style(posmod(piece.style + step, piece.style_count()))
 
 # Left button down: grab a slider handle, a tray piece, or a placed piece (in that order).
 func _press(screen: Vector2, spot: Vector2) -> void:
@@ -200,6 +220,10 @@ func _release(spot: Vector2) -> void:
 # ---------------------------------------------------------------- editing pieces
 
 func _rotate(piece: Node2D, direction: int) -> void:
+		# Zombies and researchers don't turn: right-click (or R) flips them instead.
+	if piece is Target or piece is Decoration:
+		piece.set_flipped(not piece.flipped)
+		return
 	if piece is Platform:
 		var old_rotation: float = piece.rotation_degrees
 		piece.rotation_degrees = fposmod(old_rotation + 45.0 * direction, 360.0)
@@ -265,6 +289,10 @@ func _settings(piece: Node2D) -> Dictionary:
 		return info
 	if piece is ObstacleWall:
 		return {"size": piece.wall_size}
+	if piece is Target:
+		return {"style": piece.style, "flipped": piece.flipped}
+	if piece is Decoration:
+		return {"skin": piece.skin, "flipped": piece.flipped}
 	return {}
 
 # The opposite of _settings. Call before add_child (pieces set themselves up in _ready).
@@ -278,6 +306,12 @@ func _apply(node: Node2D, info: Dictionary, at: Vector2, preview := false) -> vo
 			node.slide_time = info["slide_time"]
 	elif node is ObstacleWall:
 		node.wall_size = info["size"]
+	elif node is Target:
+		node.style = info.get("style", 0)
+		node.flipped = info.get("flipped", false)
+	elif node is Decoration:
+		node.skin = info.get("skin", &"")
+		node.flipped = info.get("flipped", false)
 
 # Where a slide from "start" towards "wanted" ends: on the grid, straight across or
 # straight up/down (whichever is closer), and inside the arena.
@@ -336,6 +370,11 @@ func _piece_at(point: Vector2) -> Node2D:
 			node = node.get_parent()
 		if node and not node.is_queued_for_deletion():
 			return node
+		# Background pieces have no hitbox, so check them by their picture (topmost first).
+	for i in range(level_container.get_child_count() - 1, -1, -1):
+		var node := level_container.get_child(i)
+		if node is Decoration and not node.is_queued_for_deletion() and node.contains(point):
+			return node
 	return null
 
 # The slider whose end handle is at this spot (level coordinates), or null.
@@ -380,7 +419,7 @@ func _level_data() -> Dictionary:
 	var data := {
 		"name": level_name if level_name != "" else "Untitled level",
 		"hint": hint_edit.text.strip_edges(),
-		"optics": [], "walls": [], "zombies": [], "humans": [], "solution": [],
+		"optics": [], "walls": [], "zombies": [], "humans": [], "solution": [], "zombie_styles": [], "human_styles": [], "zombie_flips": [], "human_flips": [], "decor": [], "background": background
 	}
 	for piece in level_container.get_children():
 		# A piece picked up this frame is still listed until it's actually removed.
@@ -395,7 +434,12 @@ func _level_data() -> Dictionary:
 		elif piece is ObstacleWall:
 			data["walls"].append({"pos": piece.position, "size": piece.wall_size})
 		elif piece is Target:
-			data["zombies" if piece.target_type == Target.Type.ZOMBIE else "humans"].append(piece.position)
+			var zombie: bool = piece.target_type == Target.Type.ZOMBIE
+			data["zombies" if zombie else "humans"].append(piece.position)
+			data["zombie_styles" if zombie else "human_styles"].append(piece.style)
+			data["zombie_flips" if zombie else "human_flips"].append(piece.flipped)
+		elif piece is Decoration:
+			data["decor"].append({"pos": piece.position, "skin": piece.skin, "flipped": piece.flipped})
 	return data
 
 # Builds the pieces from a level Dictionary (the opposite of _level_data).
@@ -414,10 +458,22 @@ func _load_level(data: Dictionary) -> void:
 		var wall := _make("wall", info["pos"]) as ObstacleWall
 		wall.wall_size = info["size"]
 		_add(wall, level_container)
-	for pos in data["zombies"]:
-		_add(_make("zombie", pos), level_container)
-	for pos in data["humans"]:
-		_add(_make("researcher", pos), level_container)
+	for i in data["zombies"].size():
+		var zombie := _make("zombie", data["zombies"][i])
+		zombie.style = Target.style_in(data, "zombie_styles", i)
+		zombie.flipped = Target.flip_in(data, "zombie_flips", i)
+		_add(zombie, level_container)
+	for i in data["humans"].size():
+		var researcher := _make("researcher", data["humans"][i])
+		researcher.style = Target.style_in(data, "human_styles", i)
+		researcher.flipped = Target.flip_in(data, "human_flips", i)
+		_add(researcher, level_container)
+	for info in data.get("decor", []):
+		var decor := _make("decor", info["pos"])
+		decor.skin = info["skin"]
+		decor.flipped = info["flipped"]
+		_add(decor, level_container)
+	_set_background(data.get("background", 0))
 
 # Which tray tool an optic from a level Dictionary is.
 func _optic_tool(info: Dictionary) -> String:
@@ -436,6 +492,8 @@ func _make(tool: String, at: Vector2, preview := false, track_length := 128.0) -
 			node = ZOMBIE.instantiate()
 		"researcher":
 			node = HUMAN.instantiate()
+		"decor":
+			node = DECOR.instantiate()
 		"wall":
 			var wall: ObstacleWall = WALL.instantiate()
 			wall.wall_size = Vector2(72, 24)
@@ -487,4 +545,11 @@ func _add(node: Node2D, parent: Node) -> void:
 	if node is Target and node.target_type == Target.Type.ZOMBIE:
 		# Skip climbing out: show it standing in its idle loop straight away.
 		node.popped_out = true
-		node.sprite.play(node.zombie_animation)
+		node._play(node._normal_animation())
+	if node is Target and node.target_type == Target.Type.ZOMBIE:
+		# Skip climbing out: show it standing in its idle loop straight away.
+		node.popped_out = true
+		node._play(node._normal_animation())
+	# Background pieces draw behind everything else on the board.
+	if node is Decoration and on_board:
+		parent.move_child(node, 0)

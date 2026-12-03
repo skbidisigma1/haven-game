@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://knjwab2q8xsy"]
 
 [ext_resource type="Texture2D" uid="uid://w26shwf2mmsf" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background parrallaxback.png" id="1_3wfwd"]
+[ext_resource type="Script" uid="uid://b3i0k5skj6tk1" path="res://scripts/intro_cutscene.gd" id="1_aqie8"]
 [ext_resource type="Texture2D" uid="uid://4fn3n6vrlag7" path="res://assets/CutsceneAssets/verystart/epicsky1-1.png (3).png" id="1_oufdl"]
 [ext_resource type="Texture2D" uid="uid://drvc1iigffh7d" path="res://assets/CutsceneAssets/verystart/epicsky1-1.png.png" id="1_pgprn"]
 [ext_resource type="Texture2D" uid="uid://dnmdtwt13gyge" path="res://assets/CutsceneAssets/verystart/epicsky1-2.png.png" id="2_0u8eh"]
@@ -24,13 +25,14 @@
 [ext_resource type="Texture2D" uid="uid://dc7dkyh0k6u7l" path="res://assets/CutsceneAssets/verystart/Black.png" id="22_1v3mb"]
 [ext_resource type="PackedScene" uid="uid://duplhl8u5qmps" path="res://scenes/dialogue_box.tscn" id="22_l48q6"]
 [ext_resource type="Script" uid="uid://dqr050wikffa4" path="res://scripts/dialogue_line.gd.gd" id="23_1v3mb"]
+[ext_resource type="Texture2D" uid="uid://bvjf1mksamumj" path="res://assets/CutsceneAssets/Faces/client1-2.png.png" id="26_e2pll"]
 
 [sub_resource type="Animation" id="Animation_eunr4"]
 resource_name = "CityOrientation"
 
 [sub_resource type="Animation" id="Animation_0u8eh"]
 resource_name = "EmployeeOrientation"
-length = 44.066666
+length = 50.033333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -551,7 +553,7 @@ tracks/42/path = NodePath("Black:visible")
 tracks/42/interp = 1
 tracks/42/loop_wrap = true
 tracks/42/keys = {
-"times": PackedFloat32Array(43.666668, 43.9),
+"times": PackedFloat32Array(45.618336, 45.85167),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -563,7 +565,7 @@ tracks/43/path = NodePath("Zombieblue2:visible")
 tracks/43/interp = 1
 tracks/43/loop_wrap = true
 tracks/43/keys = {
-"times": PackedFloat32Array(38.815),
+"times": PackedFloat32Array(40.766666),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -575,7 +577,7 @@ tracks/44/path = NodePath("Zombieblue3:visible")
 tracks/44/interp = 1
 tracks/44/loop_wrap = true
 tracks/44/keys = {
-"times": PackedFloat32Array(38.833332),
+"times": PackedFloat32Array(40.785),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -587,7 +589,7 @@ tracks/45/path = NodePath("Zombieblue2:position")
 tracks/45/interp = 1
 tracks/45/loop_wrap = true
 tracks/45/keys = {
-"times": PackedFloat32Array(38.505, 39.105),
+"times": PackedFloat32Array(40.45667, 41.056667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(800, -679), Vector2(649, -677)]
@@ -599,7 +601,7 @@ tracks/46/path = NodePath("Zombieblue3:position")
 tracks/46/interp = 1
 tracks/46/loop_wrap = true
 tracks/46/keys = {
-"times": PackedFloat32Array(38.505, 39.105),
+"times": PackedFloat32Array(40.45667, 41.056667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(800, -647), Vector2(730, -647)]
@@ -611,7 +613,7 @@ tracks/47/path = NodePath("Laser3:visible")
 tracks/47/interp = 1
 tracks/47/loop_wrap = true
 tracks/47/keys = {
-"times": PackedFloat32Array(40.015),
+"times": PackedFloat32Array(41.966667),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -623,7 +625,7 @@ tracks/48/path = NodePath("Laser4:visible")
 tracks/48/interp = 1
 tracks/48/loop_wrap = true
 tracks/48/keys = {
-"times": PackedFloat32Array(40.015),
+"times": PackedFloat32Array(41.966667),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -635,7 +637,7 @@ tracks/49/path = NodePath("Laser3:position")
 tracks/49/interp = 1
 tracks/49/loop_wrap = true
 tracks/49/keys = {
-"times": PackedFloat32Array(40.015, 40.645, 40.9),
+"times": PackedFloat32Array(41.966667, 42.59667, 42.85167),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(662, -750), Vector2(662, -710), Vector2(662.00006, -713)]
@@ -647,10 +649,24 @@ tracks/50/path = NodePath("Laser4:position")
 tracks/50/interp = 1
 tracks/50/loop_wrap = true
 tracks/50/keys = {
-"times": PackedFloat32Array(40.015, 40.655, 40.9),
+"times": PackedFloat32Array(41.966667, 42.606667, 42.85167),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(593, -690), Vector2(593, -750.5), Vector2(593, -750)]
+}
+tracks/51/type = "method"
+tracks/51/imported = false
+tracks/51/enabled = true
+tracks/51/path = NodePath(".")
+tracks/51/interp = 1
+tracks/51/loop_wrap = true
+tracks/51/keys = {
+"times": PackedFloat32Array(49.9),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"finish_intro"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_pgprn"]
@@ -1285,10 +1301,12 @@ metadata/_custom_type_script = "uid://dqr050wikffa4"
 [sub_resource type="Resource" id="Resource_ojd4r"]
 script = ExtResource("23_1v3mb")
 seconds = 7.0
+portrait = ExtResource("26_e2pll")
 text = "Thats where I come in."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [node name="Node2D" type="Node2D" unique_id=1406974842]
+script = ExtResource("1_aqie8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=589768057]
 libraries/ = SubResource("AnimationLibrary_eunr4")
@@ -1507,3 +1525,13 @@ texture = ExtResource("22_1v3mb")
 [node name="DialogueBox" parent="." unique_id=920493074 instance=ExtResource("22_l48q6")]
 lines = Array[ExtResource("23_1v3mb")]([SubResource("Resource_hsgyu"), SubResource("Resource_l48q6"), SubResource("Resource_1v3mb"), SubResource("Resource_30b0h"), SubResource("Resource_x2jc5"), SubResource("Resource_aqie8"), SubResource("Resource_e2pll"), SubResource("Resource_ojd4r")])
 seconds_per_line = 7.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=558940748]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1872903746]
+offset_left = 1060.0
+offset_top = 616.0
+offset_right = 1126.0
+offset_bottom = 639.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.6156863)
+text = "E to Skip"

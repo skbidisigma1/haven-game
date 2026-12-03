@@ -128,7 +128,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, -87)]
+"values": [Vector2(1200, -87)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -169,7 +169,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_2fhnt"]
 resource_name = "Start"
-length = 4.6666665
+length = 3.2666667
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -177,7 +177,7 @@ tracks/0/path = NodePath("CharacterBody2D")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.06666666, 4),
+"times": PackedFloat32Array(0.06666666, 2.2333333),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [false],
@@ -194,7 +194,7 @@ tracks/1/path = NodePath("CharacterBody2D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(2.8, 4),
+"times": PackedFloat32Array(1.0333333, 2.2333333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0, -87), Vector2(3000, -48)]
@@ -206,7 +206,7 @@ tracks/2/path = NodePath("Camera2D:enabled")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 4.6666665),
+"times": PackedFloat32Array(0, 2.8999999),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -218,7 +218,7 @@ tracks/3/path = NodePath("CharacterBody2D/Camera2D:enabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 4.5333333),
+"times": PackedFloat32Array(0, 2.7666667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -230,7 +230,7 @@ tracks/4/path = NodePath("Camera2D:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(4, 4.6666665),
+"times": PackedFloat32Array(2.2333333, 2.8999999),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(2729, -1015), Vector2(3632, -906)]
@@ -242,7 +242,7 @@ tracks/5/path = NodePath("CharacterBody2D")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(4, 4.6666665),
+"times": PackedFloat32Array(2.2333333, 2.8999999),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -383,7 +383,7 @@ shape = SubResource("WorldBoundaryShape2D_pxlae")
 position = Vector2(-5624, -415)
 
 [node name="CharacterBody2D" parent="." unique_id=274974302 instance=ExtResource("1_ae4jv")]
-position = Vector2(0, -87)
+position = Vector2(1200, -87)
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=2040944421]
 position = Vector2(633, -464)

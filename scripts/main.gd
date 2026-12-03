@@ -30,6 +30,7 @@ var test_mode := false
 @onready var laser_gun: LaserGun = $LaserGun
 @onready var level_container: Node2D = $LevelContainer
 @onready var ui: GameUI = $UI
+const DECOR = preload("res://scenes/decoration.tscn")
 
 func _ready() -> void:
 	ui.go_pressed.connect(_on_go_pressed)
@@ -63,8 +64,15 @@ func load_level(index: int) -> void:
 	last_laser_data.clear()
 	# Testing from the level editor plays the editor's level instead.
 	var data: Dictionary = GameState.test_level if _testing() else levels[current_level_index]
+	$Arena.background = data.get("background", 0)
 	laser_gun.position = GUN_POSITION
 	laser_gun.rotation_degrees = GUN_ROTATION_DEGREES
+	for info in data.get("decor", []):
+		var decor: Decoration = DECOR.instantiate()
+		decor.position = info["pos"]
+		decor.skin = info["skin"]
+		decor.flipped = info["flipped"]
+		level_container.add_child(decor)
 	for info in data["walls"]:
 		var wall: ObstacleWall = WALL.instantiate()
 		wall.position = info["pos"]
@@ -86,14 +94,18 @@ func load_level(index: int) -> void:
 		level_container.add_child(optic)
 		active_platforms.append(optic)
 	# Zombies start hidden inside their wall cracks (Target handles that itself).
-	for pos in data["zombies"]:
+	for i in data["zombies"].size():
 		var target: Target = ZOMBIE.instantiate()
-		target.position = pos
+		target.position = data["zombies"][i]
+		target.style = Target.style_in(data, "zombie_styles", i)
+		target.flipped = Target.flip_in(data, "zombie_flips", i)
 		level_container.add_child(target)
 		active_zombies.append(target)
-	for pos in data["humans"]:
+	for i in data["humans"].size():
 		var target: Target = HUMAN.instantiate()
-		target.position = pos
+		target.position = data["humans"][i]
+		target.style = Target.style_in(data, "human_styles", i)
+		target.flipped = Target.flip_in(data, "human_flips", i)
 		level_container.add_child(target)
 		active_humanoids.append(target)
 	ui.set_level(current_level_index, data)

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bmyhukid854ih"]
+
+[ext_resource type="Script" uid="uid://cl5o75r4vmslp" path="res://scripts/decoration.gd" id="1_fn0ol"]
+[ext_resource type="Texture2D" uid="uid://l7bdrkrp80st" path="res://assets/normalpivotyay.png" id="2_skskb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_po3v7"]
+atlas = ExtResource("2_skskb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pxlae"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_po3v7")
+}],
+"loop": 1,
+"name": &"crate",
+"speed": 5.0
+}]
+
+[node name="Decoration" type="Node2D" unique_id=228365699]
+script = ExtResource("1_fn0ol")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1204146670]
+sprite_frames = SubResource("SpriteFrames_pxlae")
+animation = &"crate"

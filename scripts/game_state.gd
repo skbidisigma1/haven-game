@@ -2,6 +2,7 @@ extends Node
 
 signal mute_changed(muted: bool)
 
+const INTRO_SCENE = "res://scenes/EmployeeOrientation.tscn"
 const LEVELS = preload("res://scripts/levels.gd")
 const SAVE_PATH = "user://progress.cfg"
 # The pre-level cutscene and the gameplay scene.

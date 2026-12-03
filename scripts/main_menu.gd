@@ -43,6 +43,10 @@ func _play() -> void:
 			break
 	# Playing through from here: every level gets its cutscene first.
 	GameState.story_mode = true
+	# A fresh start gets the intro first (E skips it). Continuing goes straight to the level.
+	if index == 0:
+		SceneTransition.change_scene(GameState.INTRO_SCENE)
+		return
 	GameState.go_to_level(index)
 
 func _levels() -> void:

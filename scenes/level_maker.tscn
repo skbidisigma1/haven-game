@@ -42,8 +42,12 @@ script = ExtResource("1_0itpi")
 [node name="wall" type="Marker2D" parent="Tray" unique_id=610568622]
 
 [node name="zombie" type="Marker2D" parent="Tray" unique_id=869480373]
+scale = Vector2(0.8, 0.8)
 
 [node name="researcher" type="Marker2D" parent="Tray" unique_id=604789989]
+scale = Vector2(0.8, 0.8)
+
+[node name="decor" type="Marker2D" parent="Tray" unique_id=1093835532]
 
 [node name="TopBar" type="HBoxContainer" parent="." unique_id=1923819510]
 layout_mode = 0
@@ -91,6 +95,7 @@ offset_bottom = 507.0
 layout_mode = 2
 text = "Drag a piece from the tray onto the board to place it.
 Drag a placed piece to move it. Drop it off the board to delete it.
+ V to Change Look
 R or right-click: rotate. Hold Shift to turn the other way.
    Walls flip between lying flat and standing up.
 F: fixed. The player can't move or turn it.

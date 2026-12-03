@@ -163,17 +163,17 @@ func _load_dict(data: Dictionary) -> void:
 		entries.append(e)
 	for info in data.get("walls", []):
 		entries.append({"type": "wall", "pos": info["pos"], "size": info["size"]})
-	for pos in data.get("zombies", []):
-		entries.append({"type": "zombie", "pos": pos})
-	for pos in data.get("humans", []):
-		entries.append({"type": "human", "pos": pos})
+	for i in data.get("zombies", []).size():
+		entries.append({"type": "zombie", "pos": data["zombies"][i], "style": Target.style_in(data, "zombie_styles", i)})
+	for i in data.get("humans", []).size():
+		entries.append({"type": "human", "pos": data["humans"][i], "style": Target.style_in(data, "human_styles", i)})
 	for e in entries: _spawn(e)
 	_update_level_label()
 
 # The level as the game reads it (same shape as a levels.gd entry).
 func _level_dict() -> Dictionary:
 	var data := {"name": name_edit.text, "hint": hint_edit.text, "optics": [], "solution": solution,
-		"zombies": [], "humans": [], "walls": []}
+		"zombies": [], "humans": [], "walls": [], "zombie_styles": [], "human_styles": []}
 	for e in entries:
 		match e["type"]:
 			"optic":
@@ -186,8 +186,10 @@ func _level_dict() -> Dictionary:
 				data["walls"].append({"pos": e["pos"], "size": e["size"]})
 			"zombie":
 				data["zombies"].append(e["pos"])
+				data["zombie_styles"].append(e.get("style", 0))
 			"human":
 				data["humans"].append(e["pos"])
+				data["human_styles"].append(e.get("style", 0))
 	return data
 
 func _test_level() -> void:
@@ -213,12 +215,14 @@ func _level_code() -> String:
 	var walls := PackedStringArray()
 	var zombies := PackedStringArray()
 	var humans := PackedStringArray()
+	var zombie_styles := PackedStringArray()
+	var human_styles := PackedStringArray()
 	for e in entries:
 		match e["type"]:
 			"optic": optics.append(_optic_code(e))
 			"wall": walls.append("wall(%s, %s, %s, %s)" % [_n(e["pos"].x), _n(e["pos"].y), _n(e["size"].x), _n(e["size"].y)])
-			"zombie": zombies.append(_vec(e["pos"]))
-			"human": humans.append(_vec(e["pos"]))
+			"zombie": zombies.append(_vec(e["pos"])); zombie_styles.append(str(e.get("style", 0)))
+			"human": humans.append(_vec(e["pos"])); human_styles.append(str(e.get("style", 0)))
 	var solved := PackedStringArray()
 	for info in solution: solved.append(_optic_code(info))
 	var t := "\t\t"
@@ -229,6 +233,7 @@ func _level_code() -> String:
 		t + "\t\"solution\": [" + ", ".join(solved) + "],",
 		t + "\t\"zombies\": [" + ", ".join(zombies) + "],",
 		t + "\t\"humans\": [" + ", ".join(humans) + "], \"walls\": [" + ", ".join(walls) + "],",
+		t + "\t\"zombie_styles\": [" + ", ".join(zombie_styles) + "], \"human_styles\": [" + ", ".join(human_styles) + "],",
 		t + "},",
 	])
 	return "\n".join(lines)
@@ -292,6 +297,8 @@ func _spawn(e: Dictionary) -> void:
 		"human":
 			node = HUMAN.instantiate()
 			node.position = e["pos"]
+	if node is Target:
+		node.style = e.get("style", 0)
 	level_container.add_child(node)
 	e["node"] = node
 	_refresh_laser()
@@ -410,12 +417,19 @@ func _key(event: InputEventKey) -> bool:
 		KEY_BRACKETLEFT: _adjust_hovered(-1)
 		KEY_T: _test_level()
 		KEY_C: _copy_code()
+		KEY_V: _next_style_hovered()
 		KEY_L:
 			preview_on = not preview_on
 			_status("Laser preview " + ("on" if preview_on else "off"))
 			_refresh_laser()
 		_: return false
 	return true
+
+func _next_style_hovered() -> void:
+	if hovered.is_empty() or not hovered["node"] is Target: return
+	hovered["style"] = (hovered.get("style", 0) + 1) % hovered["node"].style_count()
+	_status("Look %d" % (hovered["style"] + 1))
+	_spawn(hovered)
 
 func _update_hover(mouse: Vector2) -> void:
 	var under := _handle_at(mouse)

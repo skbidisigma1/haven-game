@@ -1,6 +1,16 @@
 extends Node2D
 
-const LAB = preload("res://assets/sprites/lab.png")
+# The level backgrounds. A level's background number picks from this list.
+# 0 is the default, used by old codes and anything out of range.
+const BACKGROUNDS := [
+	preload("res://assets/LVBackgrounds/Blue.png"), preload("uid://clgbrtrp3hgbb")
+	# preload("res://assets/sprites/your_next_background.png"),  # 1
+]
+# Which background to draw. Setting it redraws the arena.
+var background := 0:
+	set(value):
+		background = value
+		queue_redraw()
 
 func _ready() -> void:
 	var boundary := StaticBody2D.new()
@@ -14,7 +24,8 @@ func _ready() -> void:
 		boundary.add_child(shape)
 
 func _draw() -> void:
-	draw_texture_rect(LAB, Rect2(16, 104, 1120, 504), false, Color(0.16, 0.21, 0.23))
+	var picture: Texture2D = BACKGROUNDS[background] if background < BACKGROUNDS.size() else BACKGROUNDS[0]
+	draw_texture_rect(picture, Rect2(16, 104, 1120, 504), false)
 	for x in range(32, 1136, 32):
 		for y in range(112, 608, 32):
 			draw_rect(Rect2(x, y, 2, 2), Color(0.28, 0.37, 0.39, 0.35))

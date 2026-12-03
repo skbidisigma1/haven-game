@@ -15,7 +15,8 @@ const GAME_SCENE = "res://main.tscn"
 @export var spawn_distance_min: float = 1500.0
 @export var spawn_distance_max: float = 30000.0
 @export var legion: int = 100
-
+# Stops the cutscene ending twice (once from a skip, once from its last animation key).
+var ending := false
 # The table: one entry per level. Entry 0 plays before level 1, entry 1 before level 2, and so on.
 @export var pre_level_table: Array[CutsceneData] = []
 # The Parallax2D layers that the table's background pictures go onto, in order.
@@ -32,6 +33,11 @@ func _ready() -> void:
 	dialogue_box.finished.connect(_on_dialogue_finished)
 	pre_level = test_pre_level if test_pre_level >= 0 else GameState.current_level_index
 	_apply_pre_level()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("skip"):
+		get_viewport().set_input_as_handled()
+		finish_cutscene()
 
 func _on_dialogue_finished() -> void:
 	animation_player.play("Finale")
@@ -60,6 +66,8 @@ func bring_in_building() -> void:
 	
 	# Ends the cutscene and starts the level. Call from the last key of the Finale animation.
 func finish_cutscene() -> void:
+	if ending: return
+	ending = true
 	GameState.cutscene_finished()
 	
 # Loads this pre-level's dialogue, zombies and background from the table.
