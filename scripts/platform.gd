@@ -13,6 +13,7 @@ var is_hovered := false
 var blocked := false
 var drag_offset := Vector2.ZERO
 var footprint := RectangleShape2D.new()
+var target_footprint := RectangleShape2D.new()
 var placement_area: Area2D
 # Sliding pivot: when slide_time > 0, this pivot glides from where the level put it
 # to slide_to (in level coordinates) while the laser is firing.
@@ -66,6 +67,7 @@ const HOUSING_THICKNESS := 20.0
 func _ready() -> void:
 	add_to_group("reflectors")
 	footprint.size = _housing_size()
+	target_footprint.size = footprint.size - Vector2(GRID, GRID)
 	# Beam geometry is a thin optical surface; placement uses its full housing.
 	placement_area = Area2D.new()
 	placement_area.collision_layer = 2
@@ -203,7 +205,13 @@ func placement_is_clear(at: Vector2, angle: float) -> bool:
 	if track_area: ignore.append(track_area.get_rid())
 	query.exclude = ignore
 	query.collide_with_areas = true
-	return get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
+	var space := get_world_2d().direct_space_state
+	query.collision_mask = 1 | 2
+	if not space.intersect_shape(query, 1).is_empty(): return false
+	# Give the housing half a tile of clearance on each side around characters.
+	query.collision_mask = Target.COLLISION_LAYER
+	query.shape = target_footprint
+	return space.intersect_shape(query, 1).is_empty()
 
 func rotate_platform(angle: float) -> void:
 	if fixed or not can_interact: return

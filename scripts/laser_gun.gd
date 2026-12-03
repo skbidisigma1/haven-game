@@ -140,7 +140,7 @@ func cast_laser() -> Dictionary:
 		while remaining > 0.1 and iterations < 512:
 			iterations += 1
 			var query := PhysicsRayQueryParameters2D.create(point, point + direction * remaining)
-			query.collision_mask = 1
+			query.collision_mask = 1 | Target.COLLISION_LAYER
 			query.collide_with_areas = true
 			query.exclude = excluded
 			var result := space.intersect_ray(query)

@@ -1,12 +1,12 @@
 extends CanvasLayer
 
-# Each line has a portrait and text. Fill these in the Inspector.
+# Each line has a portrait and text
 @export var lines: Array[DialogueLine] = []
 # How long each line stays on screen.
 @export var seconds_per_line: float = 10.0
-# Typewriter speed. Set to 0 to show each line instantly.
+# Typewriter speed (set to 0 to disable)
 @export var letters_per_second: float = 40.0
-# Start by itself when the scene loads. Off = start it from the AnimationPlayer.
+
 @export var auto_start: bool = false
 
 signal finished
@@ -43,7 +43,7 @@ func _seconds_for(line: DialogueLine) -> float:
 		return line.seconds
 	return seconds_per_line
 
-# Shows the next line. Can also be called from an AnimationPlayer key.
+# Shows the next line
 func next_line() -> void:
 	index += 1
 	if index >= lines.size():

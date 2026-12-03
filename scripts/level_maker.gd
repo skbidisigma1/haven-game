@@ -18,12 +18,12 @@ const SLIDER_MARGIN := 32.0
 # Mouse wheel over a wall changes its length by this much, but never below WALL_MIN.
 const WALL_STEP := 24.0
 const WALL_MIN := 48.0
-const DECOR = preload("res://scenes/decoration.tscn")
+const DECOR = preload("res://scenes/Decoration.tscn")
 
 # The tray strip along the bottom: pieces are spread evenly between these, on this line.
 const TRAY_LEFT := 16.0
 const TRAY_RIGHT := 1136.0
-const TRAY_Y := 610.0
+const TRAY_Y := 601.0
 var background := 0
 @onready var arena := $Board/Arena
 
@@ -38,18 +38,24 @@ var background := 0
 @onready var hint_edit: LineEdit = $TopBar/HintEdit
 @onready var share_button: Button = $TopBar/ShareButton
 @onready var help_panel: Control = $HelpPanel
+@onready var share_panel: PanelContainer = $SharePanel
+@onready var share_code: LineEdit = $SharePanel/Fields/Code
+@onready var share_notice: Label = $SharePanel/Fields/Notice
 
 # The see-through copy following the mouse while dragging, which tool it is,
 # and the settings (rotation, fixed...) it had if it was picked up off the board.
 var held: Node2D = null
 var held_tool := ""
 var held_info := {}
+var held_start := Vector2.INF
 # The slider whose end handle is being dragged, and where the end is right now.
 var handle_slider: Platform = null
 var handle_end := Vector2.ZERO
+var preview_dirty := false
 
 func _ready() -> void:
 	theme = UIStyle.theme()
+	MusicPlayer.play_build()
 	# Same gun spot as the real game, so levels line up exactly.
 	laser_gun.position = GameManager.GUN_POSITION
 	laser_gun.rotation_degrees = GameManager.GUN_ROTATION_DEGREES
@@ -57,9 +63,10 @@ func _ready() -> void:
 	$TopBar/TestButton.pressed.connect(_test)
 	$TopBar/HelpButton.pressed.connect(_toggle_help)
 	share_button.pressed.connect(_share)
-	# Clicking anywhere on the help panel closes it.
-	help_panel.gui_input.connect(func(event: InputEvent):
-		if event is InputEventMouseButton and event.pressed: help_panel.hide())
+	$SharePanel/Fields/Actions/Copy.pressed.connect(_copy_code)
+	$SharePanel/Fields/Actions/Save.visible = OS.has_feature("web")
+	$SharePanel/Fields/Actions/Save.pressed.connect(_save_code)
+	$SharePanel/Fields/Actions/Close.pressed.connect(share_panel.hide)
 	help_panel.hide()
 	# Handles is a plain Node2D: whatever _draw_handles draws, it draws.
 	handles.draw.connect(_draw_handles)
@@ -70,7 +77,10 @@ func _ready() -> void:
 		piece.scale = marker.scale
 		_add(piece, tray)
 		_ghost(piece)
-	# Back from a test: put the level back the way it was.
+		var label := UIStyle.label(self, String(marker.name).capitalize(), 14, UIStyle.MUTED)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		UIStyle.place(label, marker.position.x - 56.0, 628, 112, 18)
+	# Load an imported level or restore the draft after a test.
 	if not GameState.test_level.is_empty():
 		_load_level(GameState.test_level)
 		GameState.test_level = {}
@@ -82,6 +92,11 @@ func _back() -> void:
 func _toggle_help() -> void:
 	help_panel.visible = not help_panel.visible
 
+func _input(event: InputEvent) -> void:
+	if help_panel.visible and event is InputEventMouseButton and event.pressed and event.button_index <= MOUSE_BUTTON_MIDDLE:
+		help_panel.hide()
+		get_viewport().set_input_as_handled()
+
 # Plays this level in the real game. Next / Level Select there come back here.
 func _test() -> void:
 	GameState.test_level = _level_data()
@@ -89,14 +104,25 @@ func _test() -> void:
 	GameState.story_mode = false
 	SceneTransition.change_scene(GameState.GAME_SCENE)
 
-# Puts the level's share code on the clipboard.
+# Keeps the code selectable when the browser blocks clipboard access.
 func _share() -> void:
-	var code := LevelCode.encode(_level_data())
-	DisplayServer.clipboard_set(code)
-	print(code)
-	share_button.text = "Copied!"
-	await get_tree().create_timer(1.5).timeout
-	share_button.text = "Share Code"
+	var level := _level_data()
+	share_notice.visible = level["zombies"].is_empty()
+	share_code.text = LevelCode.encode(level)
+	share_panel.show()
+	if not OS.has_feature("web"): DisplayServer.clipboard_set(share_code.text)
+	_select_code()
+
+func _copy_code() -> void:
+	DisplayServer.clipboard_set(share_code.text)
+	_select_code()
+
+func _select_code() -> void:
+	share_code.grab_focus()
+	share_code.select_all()
+
+func _save_code() -> void:
+	JavaScriptBridge.download_buffer(share_code.text.to_utf8_buffer(), "z-beam-level.txt", "text/plain")
 
 # Splits the tray into equal slots, one per marker, and puts each marker in the middle of its slot.
 func _space_tray() -> void:
@@ -150,10 +176,10 @@ func _gui_input(event: InputEvent) -> void:
 # Keys act on whatever piece is under the mouse. (Keys typed into the name or hint
 # box never get here: the text box uses them up first.)
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.pressed and event.keycode == KEY_B:
+	if not event.pressed or event.echo: return
+	if event.keycode == KEY_B:
 		_set_background(background + 1)
 		return
-	if not event.pressed or event.echo: return
 	var piece := _piece_at(get_global_mouse_position())
 	if piece == null: return
 	match event.keycode:
@@ -182,6 +208,7 @@ func _press(screen: Vector2, spot: Vector2) -> void:
 		handle_end = handle_slider.slide_to
 		return
 	held_info = {}
+	held_start = Vector2.INF
 	var tool := _tray_tool_at(screen)
 	if tool == "":
 		var piece := _piece_at(screen)
@@ -189,6 +216,7 @@ func _press(screen: Vector2, spot: Vector2) -> void:
 		# Picked up off the board: remember how it was set up, then take it away.
 		tool = piece.get_meta("tool")
 		held_info = _settings(piece)
+		held_start = piece.position
 		piece.queue_free()
 		_refresh_laser()
 	held_tool = tool
@@ -197,7 +225,6 @@ func _press(screen: Vector2, spot: Vector2) -> void:
 	held.modulate.a = 0.6
 	_add(held, self)
 
-# Left button up: finish moving a slider's end, or drop the held piece.
 # Left button up: finish moving a slider's end, or drop the held piece.
 func _release(spot: Vector2) -> void:
 	if handle_slider:
@@ -208,19 +235,23 @@ func _release(spot: Vector2) -> void:
 		var at := spot.snapped(Vector2(GRID, GRID))
 		held.queue_free()
 		held = null
-		# Dropped outside the arena (on the tray, say), or poking out of it: it's gone.
+		# Dropping outside the board deletes a piece. A bad drop inside puts it back.
 		var piece := _make(held_tool, at)
 		_apply(piece, held_info, at)
 		if _fits(piece, at):
 			_add(piece, level_container)
 		else:
 			piece.free()
+			if held_start != Vector2.INF and ARENA.has_point(at):
+				var original := _make(held_tool, held_start)
+				_apply(original, held_info, held_start)
+				_add(original, level_container)
 		_refresh_laser()
 
 # ---------------------------------------------------------------- editing pieces
 
 func _rotate(piece: Node2D, direction: int) -> void:
-		# Zombies and researchers don't turn: right-click (or R) flips them instead.
+	# Right-click (or R) flips characters and decorations.
 	if piece is Target or piece is Decoration:
 		piece.set_flipped(not piece.flipped)
 		return
@@ -281,7 +312,7 @@ func _rebuild_slider(old: Platform, end: Vector2) -> void:
 # How a placed piece is set up, so a moved or rebuilt copy can be set up the same way.
 func _settings(piece: Node2D) -> Dictionary:
 	if piece is Platform:
-		var info := {"rot": piece.rotation_degrees, "fixed": piece.fixed}
+		var info := {"rot": piece.rotation_degrees, "fixed": piece.fixed, "kind": piece.kind, "pivot": piece.pivot}
 		if piece.is_slider():
 			# Where it slides to, measured from the piece, so it moves with it.
 			info["slide"] = piece.slide_to - piece.position
@@ -301,6 +332,8 @@ func _apply(node: Node2D, info: Dictionary, at: Vector2, preview := false) -> vo
 	if node is Platform:
 		node.rotation_degrees = info["rot"]
 		node.fixed = info["fixed"]
+		node.kind = info["kind"]
+		node.pivot = info["pivot"]
 		if info.has("slide") and not preview:
 			node.slide_to = _slide_end(at, at + info["slide"])
 			node.slide_time = info["slide_time"]
@@ -317,13 +350,10 @@ func _apply(node: Node2D, info: Dictionary, at: Vector2, preview := false) -> vo
 # straight up/down (whichever is closer), and inside the arena.
 func _slide_end(start: Vector2, wanted: Vector2) -> Vector2:
 	var end := wanted.snapped(Vector2(GRID, GRID))
+	# Give the pivot room at the end of its track.
 	if absf(end.x - start.x) >= absf(end.y - start.y):
-		end.y = start.y
-	else:
-		end.x = start.x
-		# Kept far enough from the edge that the pivot at the end of the slide fits too.
-	var margin := Vector2(SLIDER_MARGIN, SLIDER_MARGIN)
-	return end.clamp(ARENA.position + margin, ARENA.end - margin)
+		return Vector2(clampf(end.x, ARENA.position.x + SLIDER_MARGIN, ARENA.end.x - SLIDER_MARGIN), start.y)
+	return Vector2(start.x, clampf(end.y, ARENA.position.y + SLIDER_MARGIN, ARENA.end.y - SLIDER_MARGIN))
 
 # True if the whole piece is inside the arena at "at", not just its middle. A piece
 # poking into the arena's edge would start beams inside the edge, and the laser
@@ -400,15 +430,18 @@ func _draw_handles() -> void:
 
 # Restarts the live beam so hits from before a change are cleared.
 func _refresh_laser() -> void:
+	if preview_dirty: return
+	preview_dirty = true
 	# Wait two physics steps so the physics engine has caught up with pieces just added or removed.
 	await get_tree().physics_frame
 	await get_tree().physics_frame
+	preview_dirty = false
 	laser_gun.clear_laser()
 	for piece in level_container.get_children():
 		if piece is Target:
 			piece.set_hit(false)
-	# Grows almost instantly, then stays live (re-tracing every frame) for as good as forever.
-	laser_gun.fire_laser(0.01, 1e9)
+	# Pieces stand still in the editor, so the preview only needs one trace per edit.
+	laser_gun.fire_laser(0.01)
 	handles.queue_redraw()
 
 # ---------------------------------------------------------------- level data
@@ -450,6 +483,8 @@ func _load_level(data: Dictionary) -> void:
 		var optic := _make(_optic_tool(info), info["pos"]) as Platform
 		optic.rotation_degrees = info["rot"]
 		optic.fixed = info["fixed"]
+		optic.kind = info["kind"]
+		optic.pivot = info["pivot"]
 		if info.has("slide_to"):
 			optic.slide_to = info["slide_to"]
 			optic.slide_time = info["slide_time"]
@@ -477,8 +512,8 @@ func _load_level(data: Dictionary) -> void:
 
 # Which tray tool an optic from a level Dictionary is.
 func _optic_tool(info: Dictionary) -> String:
-	if info["kind"] == "reactor": return "reactor"
 	if info.has("slide_to"): return "slider"
+	if info["kind"] == "reactor": return "reactor"
 	if info.get("pivot", false): return "pivot_splitter" if info["kind"] == "splitter" else "pivot"
 	return info["kind"]
 
@@ -517,7 +552,8 @@ func _make(tool: String, at: Vector2, preview := false, track_length := 128.0) -
 					# The copy under the mouse leaves out the track: it's built once
 					# and wouldn't follow the mouse.
 					if not preview:
-						optic.slide_to = at + Vector2(track_length, 0)
+						var step := -track_length if at.x + track_length > ARENA.end.x - SLIDER_MARGIN else track_length
+						optic.slide_to = _slide_end(at, at + Vector2(step, 0))
 						optic.slide_time = 2.0
 			# The player's drag controls stay off. The level maker moves things itself.
 			optic.can_interact = false
@@ -542,10 +578,6 @@ func _add(node: Node2D, parent: Node) -> void:
 		if rope:
 			rope.visible = false
 			node.rope = null
-	if node is Target and node.target_type == Target.Type.ZOMBIE:
-		# Skip climbing out: show it standing in its idle loop straight away.
-		node.popped_out = true
-		node._play(node._normal_animation())
 	if node is Target and node.target_type == Target.Type.ZOMBIE:
 		# Skip climbing out: show it standing in its idle loop straight away.
 		node.popped_out = true

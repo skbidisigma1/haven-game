@@ -1,13 +1,12 @@
 extends Node2D
 
 const ROAD_ZOMBIE = preload("res://assets/CutsceneAssets/Zombie.tscn")
+# Give the cutscene cue its next beat as the wipe takes over.
+const SHORT_EXIT_HOLD := 0.2
 
 @onready var truck: CharacterBody2D = $CharacterBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var dialogue_box: CanvasLayer = $DialogueBox
-
-const CUTSCENE_SCENE = "res://scenes/StartingCutscene.tscn"
-const GAME_SCENE = "res://main.tscn"
 
 # Height of the road surface, where zombies stand.
 @export var road_y: float = -114.0
@@ -33,6 +32,12 @@ func _ready() -> void:
 	dialogue_box.finished.connect(_on_dialogue_finished)
 	pre_level = test_pre_level if test_pre_level >= 0 else GameState.current_level_index
 	_apply_pre_level()
+	var skip: Button = $SkipLayer/SkipButton
+	skip.theme = UIStyle.theme()
+	skip.pressed.connect(finish_cutscene)
+	MusicPlayer.play_cutscene()
+	# The first radio call plays over the drive instead of holding up the ramp.
+	if pre_level == 0: dialogue_box.play_all()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("skip"):
@@ -40,7 +45,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		finish_cutscene()
 
 func _on_dialogue_finished() -> void:
-	animation_player.play("Finale")
+	if ending: return
+	if pre_level in [0, 4, 9]:
+		animation_player.play("Finale")
+	else:
+		await get_tree().create_timer(SHORT_EXIT_HOLD).timeout
+		finish_cutscene()
 	
 # How far ahead of the truck the building appears.
 @export var building_ahead: float = 2000.0
@@ -54,20 +64,17 @@ func spawn_road_zombie() -> void:
 		var ahead := randf_range(spawn_distance_min, spawn_distance_max)
 		zombie.position = Vector2(truck.global_position.x + ahead, road_y + randf_range(-25, 60))
 		add_child(zombie)
-	print("Spawning road zombies")
 
 # Call this from a key in the Finale animation.
 func bring_in_building() -> void:
 	# Put the building a set distance ahead of the truck, at a set height.
 	building.global_position = Vector2(truck.global_position.x + building_ahead, building_y)
-	# The building carries the truck over the jump. Wait for the landing.
-	await building.truck_landed
-	# The truck is on the roof now. Add anything that happens next here.
 	
-	# Ends the cutscene and starts the level. Call from the last key of the Finale animation.
+# Ends the cutscene and starts the level. Call from the last key of the Finale animation.
 func finish_cutscene() -> void:
 	if ending: return
 	ending = true
+	if SceneTransition.busy: await SceneTransition.finished
 	GameState.cutscene_finished()
 	
 # Loads this pre-level's dialogue, zombies and background from the table.

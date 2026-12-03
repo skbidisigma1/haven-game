@@ -36,16 +36,17 @@ script = ExtResource("1_0itpi")
 [node name="pivot_splitter" type="Marker2D" parent="Tray" unique_id=1138499568]
 
 [node name="reactor" type="Marker2D" parent="Tray" unique_id=851493181]
+scale = Vector2(0.8, 0.8)
 
 [node name="slider" type="Marker2D" parent="Tray" unique_id=1028204671]
 
 [node name="wall" type="Marker2D" parent="Tray" unique_id=610568622]
 
 [node name="zombie" type="Marker2D" parent="Tray" unique_id=869480373]
-scale = Vector2(0.8, 0.8)
+scale = Vector2(0.58, 0.58)
 
 [node name="researcher" type="Marker2D" parent="Tray" unique_id=604789989]
-scale = Vector2(0.8, 0.8)
+scale = Vector2(0.58, 0.58)
 
 [node name="decor" type="Marker2D" parent="Tray" unique_id=1093835532]
 
@@ -58,18 +59,19 @@ offset_bottom = 36.0
 
 [node name="BackButton" type="Button" parent="TopBar" unique_id=764309277]
 layout_mode = 2
-text = "Back
-"
+text = "Back"
 
 [node name="NameEdit" type="LineEdit" parent="TopBar" unique_id=1166035830]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Level name"
+max_length = 40
 
 [node name="HintEdit" type="LineEdit" parent="TopBar" unique_id=1498575325]
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Hint"
+max_length = 160
 
 [node name="TestButton" type="Button" parent="TopBar" unique_id=759678919]
 layout_mode = 2
@@ -87,22 +89,60 @@ text = "Help"
 z_index = 5
 layout_mode = 0
 offset_left = 271.0
-offset_top = 107.0
+offset_top = 152.0
 offset_right = 871.0
-offset_bottom = 507.0
+offset_bottom = 398.0
 
 [node name="Label" type="Label" parent="HelpPanel" unique_id=241608551]
 layout_mode = 2
-text = "Drag a piece from the tray onto the board to place it.
-Drag a placed piece to move it. Drop it off the board to delete it.
- V to Change Look
-R or right-click: rotate. Hold Shift to turn the other way.
-   Walls flip between lying flat and standing up.
-F: fixed. The player can't move or turn it.
-X or Delete: delete the piece under the mouse.
-Sliders: drag the dot to set where it slides to.
-   Mouse wheel over the dot: slower or faster.
-Test: play your level.   Share Code: copy a code others can paste.
-
-Click this panel to close it."
+size_flags_vertical = 0
+text = "Drag pieces from the tray to place them. Drop a piece off the board to delete it.
+R or right-click rotates a piece. Shift reverses the turn. F toggles fixed. X or Delete removes a piece.
+Scroll over a wall to resize it, or scroll over a character or decoration to change its look. B changes the background.
+Drag a slider's dot to set its destination. Scroll over the dot to change travel time.
+Test plays your level. Share Code gives you a code others can paste into Load Code."
 autowrap_mode = 2
+
+[node name="SharePanel" type="PanelContainer" parent="."]
+visible = false
+z_index = 6
+layout_mode = 0
+offset_left = 246.0
+offset_top = 200.0
+offset_right = 906.0
+offset_bottom = 374.0
+
+[node name="Fields" type="VBoxContainer" parent="SharePanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Instructions" type="Label" parent="SharePanel/Fields"]
+layout_mode = 2
+text = "Share this code. Players can paste it into Load Code."
+
+[node name="Code" type="LineEdit" parent="SharePanel/Fields"]
+layout_mode = 2
+editable = false
+
+[node name="Notice" type="Label" parent="SharePanel/Fields"]
+layout_mode = 2
+text = "This level has no zombies. It will play as a test shot."
+
+[node name="Actions" type="HBoxContainer" parent="SharePanel/Fields"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Copy" type="Button" parent="SharePanel/Fields/Actions"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Copy code"
+
+[node name="Save" type="Button" parent="SharePanel/Fields/Actions"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Save code"
+
+[node name="Close" type="Button" parent="SharePanel/Fields/Actions"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Close"

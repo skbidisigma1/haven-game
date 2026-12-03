@@ -1,7 +1,6 @@
 extends Node2D
 class_name Decoration
-# Background art: no hitbox, so the laser goes straight through it.
-# Each animation in the sprite's SpriteFrames is one skin.
+# Background art has no hitbox
 
 @export var skin: StringName = &""
 @export var flipped: bool = false
@@ -9,7 +8,7 @@ class_name Decoration
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
-	# No skin set (or one that doesn't exist any more): use whatever the sprite shows.
+	# No skin set: use whatever the sprite shows.
 	if skin == &"" or not sprite.sprite_frames.has_animation(skin):
 		skin = sprite.animation
 	sprite.flip_h = flipped
@@ -33,7 +32,7 @@ func set_flipped(new_flipped: bool) -> void:
 	flipped = new_flipped
 	sprite.flip_h = flipped
 
-# True if this point (in global coordinates) is on the picture. Used instead of a hitbox.
+# True if this point is on the picture
 func contains(point: Vector2) -> bool:
 	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	if texture == null: return false

@@ -23,9 +23,9 @@ func _ready() -> void:
 		button.add_theme_font_size_override("font_size", 15)
 		if GameState.best_shots.has(i): button.add_theme_color_override("font_color", UIStyle.MINT)
 		if i == 0: button.grab_focus()
-	var back := UIStyle.button(self, "← Back to title", func(): get_tree().change_scene_to_file("res://scenes/main_menu.tscn"))
+	var back := UIStyle.button(self, "Back to title", func(): SceneTransition.change_scene(GameState.MENU_SCENE))
 	UIStyle.place(back, 72, 548, 200, 44)
-	UIStyle.place(UIStyle.label(self, "%d / %d levels complete" % [GameState.best_shots.size(), levels.size()], 18, UIStyle.MINT), 800, 554, 280, 32)
+	UIStyle.place(UIStyle.label(self, "%d / %d levels complete" % [GameState.cleared_count(), levels.size()], 18, UIStyle.MINT), 800, 554, 280, 32)
 	MusicPlayer.play_menu()
 
 func _select(index: int) -> void:

@@ -1,15 +1,13 @@
 extends CharacterBody2D
 
-# Turn the bounce on or off. Keyframe this in the AnimationPlayer.
-
 const SPEED = 1500
 const JUMP_VELOCITY = -900.0
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 var time := 0.0
 var base_y := 0.0
-# How quickly the truck turns to match the slope (higher = snappier).
+# How quickly the truck turns to match the slope
 @export var tilt_speed: float = 10.0
-# The most the truck tips nose-up or nose-down in the air, in degrees.
+# The most the truck tips, in degrees. 35 looks good
 @export var max_air_tilt_degrees: float = 35.0
 
 func pause_animation():
@@ -35,12 +33,11 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Handle jump.
+	# Handle jumping
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
+	# Get the input and handle movement
 	var _direction := Input.get_axis("ui_left", "ui_right")
 	velocity.x = SPEED
 

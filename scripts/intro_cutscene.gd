@@ -2,6 +2,12 @@ extends Node2D
 
 var ending := false
 
+func _ready() -> void:
+	var skip: Button = $CanvasLayer/SkipButton
+	skip.theme = UIStyle.theme()
+	skip.pressed.connect(finish_intro)
+	MusicPlayer.play_cutscene()
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("skip"):
 		get_viewport().set_input_as_handled()
@@ -11,4 +17,5 @@ func _unhandled_input(event: InputEvent) -> void:
 func finish_intro() -> void:
 	if ending: return
 	ending = true
+	if SceneTransition.busy: await SceneTransition.finished
 	GameState.go_to_level(0)

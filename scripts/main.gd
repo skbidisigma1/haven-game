@@ -6,12 +6,13 @@ const MAX_TRIES := 3
 # Where the laser gun sits, and which way it fires (90 = straight down).
 const GUN_POSITION := Vector2(576, 120)
 const GUN_ROTATION_DEGREES := 90.0
-# Seconds the laser waits after the last zombie is out before it fires.
-const ZOMBIE_REVEAL_DELAY := 1.0
+const REVEAL_STAGGER := 0.12
+# A beat after the last zombie is out before the beam starts.
+const ZOMBIE_REVEAL_DELAY := 0.2
 # Seconds the beam takes to grow from the gun to full length.
-const LASER_GROW_TIME := 0.8
+const LASER_GROW_TIME := 0.55
 # Seconds to look at the finished shot before the win/lose menu comes up (every level).
-const RESULT_DELAY := 1.5
+const RESULT_DELAY := 0.65
 const LEVEL_DATA = preload("res://scripts/levels.gd")
 const PLATFORM = preload("res://scenes/platform.tscn")
 const ZOMBIE = preload("res://scenes/zombie.tscn")
@@ -30,7 +31,7 @@ var test_mode := false
 @onready var laser_gun: LaserGun = $LaserGun
 @onready var level_container: Node2D = $LevelContainer
 @onready var ui: GameUI = $UI
-const DECOR = preload("res://scenes/decoration.tscn")
+const DECOR = preload("res://scenes/Decoration.tscn")
 
 func _ready() -> void:
 	ui.go_pressed.connect(_on_go_pressed)
@@ -108,7 +109,11 @@ func load_level(index: int) -> void:
 		target.flipped = Target.flip_in(data, "human_flips", i)
 		level_container.add_child(target)
 		active_humanoids.append(target)
-	ui.set_level(current_level_index, data)
+	ui.set_level(-1 if _testing() else current_level_index, data)
+	var return_label := "Level select"
+	if _testing():
+		return_label = "Main menu" if GameState.test_return_scene == GameState.MENU_SCENE else "Back to editor"
+	ui.return_label = return_label
 	ui.update_tries(tries_left)
 	ui.update_targets(0, active_zombies.size())
 	ui.set_go_enabled(false)
@@ -131,14 +136,17 @@ func _on_go_pressed() -> void:
 		optic.can_interact = false
 	MusicPlayer.play_go()
 	var this_generation := generation
-	# Zombies climb out of their cracks one at a time, each waiting for the one before.
+	# Stagger the reveals so a roomful of zombies can climb out together.
+	var reveal_left := 0.0
 	for zombie in active_zombies:
-		if test_mode: zombie.pop_out()
-		else: await zombie.pop_out()
-		if this_generation != generation or current_state != State.FIRING: return
-	# Then the laser waits a beat before firing.
-	if not test_mode:
-		await get_tree().create_timer(ZOMBIE_REVEAL_DELAY, false).timeout
+		if not test_mode and reveal_left > 0.0:
+			await get_tree().create_timer(REVEAL_STAGGER, false).timeout
+			if this_generation != generation or current_state != State.FIRING: return
+			reveal_left -= REVEAL_STAGGER
+		reveal_left = maxf(reveal_left, zombie.reveal_duration())
+		zombie.pop_out()
+	if not test_mode and not active_zombies.is_empty():
+		await get_tree().create_timer(reveal_left + ZOMBIE_REVEAL_DELAY, false).timeout
 	if this_generation != generation or current_state != State.FIRING: return
 	# Wait for the physics server to see a mirror moved on this input frame.
 	await get_tree().physics_frame
@@ -173,16 +181,21 @@ func _evaluate_result() -> void:
 	var hits: Array = last_laser_data.get("hit_zombies", [])
 	var civilians: Array = last_laser_data.get("hit_humanoids", [])
 	if not civilians.is_empty():
-		MusicPlayer.play_build()
+		MusicPlayer.play_failure()
 		ui.show_failure("A researcher was hit. Keep every beam branch clear of researchers.", tries_left)
+	elif active_zombies.is_empty():
+		MusicPlayer.play_build()
+		ui.show_test_shot(tries_left)
 	elif hits.size() == active_zombies.size():
 		if not _testing(): GameState.complete_level(current_level_index, MAX_TRIES - tries_left)
 		MusicPlayer.play_victory()
-		ui.show_victory(current_level_index == levels.size() - 1, MAX_TRIES - tries_left, active_zombies.size())
+		var has_next := not _testing() and current_level_index < levels.size() - 1
+		var campaign_complete := not _testing() and GameState.cleared_count() == levels.size()
+		ui.show_victory(has_next, campaign_complete, MAX_TRIES - tries_left, active_zombies.size())
 	else:
-		MusicPlayer.play_build()
+		MusicPlayer.play_failure()
 		var missing := active_zombies.size() - hits.size()
-		ui.show_failure("%d zombie%s missed. The beam stays on screen so you can see where it stopped." % [missing, "" if missing == 1 else "s"], tries_left)
+		ui.show_failure("%d zombie%s missed. Check where the beam stopped before you adjust the mirrors." % [missing, "" if missing == 1 else "s"], tries_left)
 
 func _on_edit_placements_requested() -> void:
 	if current_state != State.RESULT or tries_left <= 0: return
@@ -198,6 +211,8 @@ func _on_edit_placements_requested() -> void:
 	_enter_planning()
 
 func _on_reset_requested() -> void:
+	if SceneTransition.busy: return
+	generation += 1
 	get_tree().paused = false
 	ui.paused = false
 	# Reload the same level behind the line wipe.

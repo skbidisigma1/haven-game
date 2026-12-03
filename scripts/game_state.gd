@@ -3,6 +3,8 @@ extends Node
 signal mute_changed(muted: bool)
 
 const INTRO_SCENE = "res://scenes/EmployeeOrientation.tscn"
+const MENU_SCENE = "res://scenes/main_menu.tscn"
+const MAKER_SCENE = "res://scenes/level_maker.tscn"
 const LEVELS = preload("res://scripts/levels.gd")
 const SAVE_PATH = "user://progress.cfg"
 # The pre-level cutscene and the gameplay scene.
@@ -26,6 +28,7 @@ var editor_level: Dictionary = {}
 var editor_level_index: int = -1
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	var save := ConfigFile.new()
 	if save.load(save_path) == OK:
 		best_shots = save.get_value("campaign", "best_shots", {})
@@ -49,6 +52,12 @@ func cutscene_finished() -> void:
 func complete_level(index: int, shots: int) -> void:
 	best_shots[index] = mini(shots, int(best_shots.get(index, 3)))
 	save_progress()
+
+func cleared_count() -> int:
+	var count := 0
+	for i in LEVELS.all().size():
+		if best_shots.has(i): count += 1
+	return count
 
 func save_progress() -> void:
 	var save := ConfigFile.new()

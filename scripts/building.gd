@@ -3,7 +3,7 @@ extends Node2D
 # Sent when the truck reaches the end of the path (on the roof).
 signal truck_landed
 
-# How fast the truck travels along the path, in pixels per second.
+# How fast the truck travels along the path, in pixels per second
 @export var ride_speed: float = 1500.0
 
 @onready var ramp_start: Area2D = $RampStart
@@ -24,9 +24,9 @@ func _on_ramp_start_body_entered(body: Node2D) -> void:
 	triggered = true
 	ride(body)
 
-# Carries the truck along the path from start to end.
+# Carries the truck along the path
 func ride(truck: CharacterBody2D) -> void:
-	truck.set_physics_process(false)   # the path moves it now, not physics
+	truck.set_physics_process(false) # the path moves it now, not physics
 	follow.progress = 0.0
 	mover.remote_path = mover.get_path_to(truck)
 	var length := path.curve.get_baked_length()

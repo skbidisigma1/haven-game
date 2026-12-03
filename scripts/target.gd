@@ -2,6 +2,7 @@ extends Area2D
 class_name Target
 
 enum Type { ZOMBIE, HUMANOID }
+const COLLISION_LAYER := 4
 @export var target_type: Type = Type.ZOMBIE
 # Zombies use ONE AnimatedSprite2D with three animations:
 # "crack" (before firing), "out" (climbing out, plays once), then "zombie" (loops).
@@ -32,6 +33,7 @@ static func flip_in(data: Dictionary, key: String, i: int) -> bool:
 	return bool(flips[i]) if i < flips.size() else false
 
 func _ready() -> void:
+	collision_layer = COLLISION_LAYER
 	if sprite: sprite.flip_h = flipped
 	add_to_group("targets")
 	add_to_group("zombies" if target_type == Type.ZOMBIE else "humanoids")
@@ -47,7 +49,6 @@ func _ready() -> void:
 		_play(_normal_animation())
 		_update_look()
 
-# Plays "out" once, then switches to "zombie".
 # Plays this style's "out" once, then switches to this style's "zombie".
 func pop_out() -> void:
 	if popped_out: return
@@ -61,6 +62,10 @@ func pop_out() -> void:
 	elif sprite and sprite.sprite_frames:
 		push_warning("Zombie has no \"%s\" animation. Its animations are: %s" % [out, sprite.sprite_frames.get_animation_names()])
 	_play(_normal_animation())
+
+func reveal_duration() -> float:
+	var out := _styled(out_animation)
+	return _animation_length(out) if _has_animation(out) else 0.0
 
 # The animation this target should show when it isn't hit.
 func _normal_animation() -> StringName:

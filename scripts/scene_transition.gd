@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal finished
+
 # Autoload: Project Settings -> Globals -> Autoload, name it "SceneTransition".
 # Black lines close over the screen, the change happens while it's black, then they open again.
 
@@ -50,6 +52,7 @@ func cover(action: Callable) -> void:
 	await _animate(1.0, 0.0, 1.0, 2.0, OPEN_TIME)
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	busy = false
+	finished.emit()
 
 func _animate(from: float, to: float, scroll_from: float, scroll_to: float, time: float) -> void:
 	var tween := create_tween()
