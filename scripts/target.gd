@@ -105,7 +105,7 @@ func _explode() -> void:
 	if sound:
 		sound.pitch_scale = randf_range(0.9, 1.1)  # slight variety so repeats don't sound robotic
 		sound.play()
-	get_tree().call_group("camera", "shake", 6.0)
+	get_tree().call_group("camera", "shake", 15)
 
 func _play(anim: StringName) -> void:
 	if not _has_animation(anim): return

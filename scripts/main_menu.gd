@@ -28,7 +28,7 @@ func _ready() -> void:
 	play_button.text = "CONTINUE" if has_progress else "START"
 	play_button.pressed.connect(_play)
 	levels_button.pressed.connect(_levels)
-	sound_button.pressed.connect(GameState.toggle_mute)
+	sound_button.pressed.connect(func(): %SoundSettings.visible = not %SoundSettings.visible)
 	level_maker_button.pressed.connect(_level_maker)
 	load_button.pressed.connect(_open_load)
 	%PlayCodeButton.pressed.connect(_play_code)
@@ -41,9 +41,7 @@ func _ready() -> void:
 		paste_callback = JavaScriptBridge.create_callback(_paste_code)
 		browser_window.addEventListener("paste", paste_callback)
 	load_panel.hide()
-	_on_mute_changed(GameState.muted)
-	GameState.mute_changed.connect(_on_mute_changed)
-	MusicPlayer.play_menu()
+	MusicPlayer.play_build()
 	play_button.grab_focus()
 
 func _exit_tree() -> void:
@@ -99,6 +97,3 @@ func _play_code(edit := false) -> void:
 	GameState.test_return_scene = scene_file_path
 	GameState.story_mode = false
 	SceneTransition.change_scene(GameState.MAKER_SCENE if edit else GameState.GAME_SCENE)
-
-func _on_mute_changed(muted: bool) -> void:
-	sound_button.text = "SOUND OFF" if muted else "SOUND ON"

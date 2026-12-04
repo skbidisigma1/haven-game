@@ -2,7 +2,7 @@ extends Node2D
 
 # The level backgrounds. A level's background number picks from this list. 0 is the default
 const BACKGROUNDS := [
-	preload("res://assets/LVBackgrounds/Blue.png"), preload("uid://clgbrtrp3hgbb")
+	preload("res://assets/LVBackgrounds/Blue.png"), preload("res://assets/LVBackgrounds/Red.png"), preload("res://assets/LVBackgrounds/Green.png"), preload("res://assets/LVBackgrounds/Purple.png"), preload("res://assets/LVBackgrounds/Yellow.png"),
 ]
 # Which background to draw. Setting it redraws the arena.
 var background := 0:

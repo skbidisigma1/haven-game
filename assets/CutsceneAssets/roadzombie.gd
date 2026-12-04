@@ -27,6 +27,11 @@ func _on_body_entered(body: Node2D) -> void:
 	set_deferred("monitoring", false)   # stop detecting while we explode
 	particles.emitting = true
 	moreparticles.emitting = true
+	var splat := get_node_or_null("SplatSound") as AudioStreamPlayer
+	if splat:
+		splat.pitch_scale = randf_range(0.9, 1.1)
+		splat.play()
+	get_tree().call_group("camera", "shake", 8.0)
 	# Wait for the particles to finish, then remove the zombie.
 	await get_tree().create_timer(particles.lifetime + 0.2).timeout
 	queue_free()

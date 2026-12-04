@@ -312,3 +312,4 @@ hue_variation_max = 0.63
 
 [node name="ExplodeSound" type="AudioStreamPlayer2D" parent="." unique_id=1101359745]
 stream = ExtResource("5_ycv6i")
+bus = &"Explosions"

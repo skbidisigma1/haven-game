@@ -147,7 +147,9 @@ func _gui_input(event: InputEvent) -> void:
 				_press(event.position, spot)
 			MOUSE_BUTTON_RIGHT:
 				var piece := _piece_at(event.position)
-				if piece: _rotate(piece, -1 if event.shift_pressed else 1)
+				if piece:
+					_rotate(piece, -1 if event.shift_pressed else 1)
+					aget_tree().call_group("rotate_sound", "play")
 			MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
 				var grow := 1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1
 				# Wheel over a slider's handle: slower or faster.
@@ -224,6 +226,7 @@ func _press(screen: Vector2, spot: Vector2) -> void:
 	_apply(held, held_info, screen, true)
 	held.modulate.a = 0.6
 	_add(held, self)
+	get_tree().call_group("pickup_sound", "play")
 
 # Left button up: finish moving a slider's end, or drop the held piece.
 func _release(spot: Vector2) -> void:
@@ -240,6 +243,7 @@ func _release(spot: Vector2) -> void:
 		_apply(piece, held_info, at)
 		if _fits(piece, at):
 			_add(piece, level_container)
+			get_tree().call_group("place_sound", "play")
 		else:
 			piece.free()
 			if held_start != Vector2.INF and ARENA.has_point(at):

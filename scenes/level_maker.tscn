@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://c45jnio5wlt64" path="res://scripts/arena.gd" id="1_0itpi"]
 [ext_resource type="Script" uid="uid://cctu1hepfqgca" path="res://scripts/level_maker.gd" id="1_gqp6l"]
 [ext_resource type="PackedScene" uid="uid://clskkk07cjb2n" path="res://scenes/laser_gun.tscn" id="2_gqp6l"]
+[ext_resource type="AudioStream" uid="uid://brc680ycpk4sy" path="res://assets/laser.wav" id="4_gux61"]
+[ext_resource type="AudioStream" uid="uid://i5f0mfrkvirp" path="res://assets/Sounds/PENOFFlil (1).wav" id="6_1ovc3"]
+[ext_resource type="Script" uid="uid://crhnd147xuss4" path="res://scripts/screen_shake.gd" id="6_xcg7t"]
+[ext_resource type="AudioStream" uid="uid://308tkemwysti" path="res://assets/Sounds/PENOFFlil.wav" id="7_ygngf"]
+[ext_resource type="AudioStream" uid="uid://cwfs8f20kv028" path="res://assets/Sounds/freesound_community-latch_02-108356.wav" id="8_4qebe"]
 
 [node name="LevelMaker" type="Control" unique_id=140350562]
 layout_mode = 3
@@ -152,3 +157,24 @@ text = "Save code"
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Close"
+
+[node name="LaserSound" type="AudioStreamPlayer" parent="." unique_id=1329457088]
+stream = ExtResource("4_gux61")
+volume_db = -10.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1758999633]
+anchor_mode = 0
+script = ExtResource("6_xcg7t")
+
+[node name="PlaceSound" type="AudioStreamPlayer" parent="." unique_id=453301652 groups=["place_sound"]]
+stream = ExtResource("6_1ovc3")
+bus = &"Clicks"
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=375783896 groups=["pickup_sound"]]
+stream = ExtResource("7_ygngf")
+bus = &"Clicks"
+
+[node name="RotateSound" type="AudioStreamPlayer" parent="." unique_id=708975643 groups=["rotate_sound"]]
+stream = ExtResource("8_4qebe")
+volume_db = -13.7
+bus = &"Clicks"

@@ -668,6 +668,20 @@ tracks/51/keys = {
 "method": &"finish_intro"
 }]
 }
+tracks/52/type = "method"
+tracks/52/imported = false
+tracks/52/enabled = true
+tracks/52/path = NodePath(".")
+tracks/52/interp = 1
+tracks/52/loop_wrap = true
+tracks/52/keys = {
+"times": PackedFloat32Array(18.7),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"switch_music"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_pgprn"]
 length = 0.001
@@ -1271,19 +1285,19 @@ metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_1v3mb"]
 script = ExtResource("23_1v3mb")
-seconds = 6.0
+seconds = 8.0
 text = "Now, we are disconnected, the horrors have taken our cities."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_30b0h"]
 script = ExtResource("23_1v3mb")
 seconds = 3.0
-text = "But the few of us left have evolved even stronger."
+text = "The few of us left evolved. We are stronger now."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_x2jc5"]
 script = ExtResource("23_1v3mb")
-seconds = 10.0
+seconds = 8.0
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_aqie8"]

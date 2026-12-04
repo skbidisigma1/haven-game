@@ -19,39 +19,123 @@
 [ext_resource type="PackedScene" uid="uid://cohgxfn4j821u" path="res://scenes/building.tscn" id="12_qf8jl"]
 [ext_resource type="Texture2D" uid="uid://dfkt0nar3tjmf" path="res://assets/CutsceneAssets/BackgroundParralax/greensky/gs2-1.png.png" id="12_ur7ip"]
 [ext_resource type="Texture2D" uid="uid://dgod4qj4g6m7t" path="res://assets/CutsceneAssets/BackgroundParralax/greensky/greensky-1.png (2).png" id="13_2gool"]
+[ext_resource type="Texture2D" uid="uid://cihwn7h5d0hkx" path="res://assets/CutsceneAssets/BackgroundParralax/B21.png" id="13_eyp0h"]
+[ext_resource type="Texture2D" uid="uid://dcw0f8k0udng3" path="res://assets/CutsceneAssets/BackgroundParralax/B22.png" id="14_3ada7"]
 [ext_resource type="Texture2D" uid="uid://dpb0jrqiycqj1" path="res://assets/CutsceneAssets/BackgroundParralax/greensky/greensky-1.png (1).png" id="14_jarvi"]
 [ext_resource type="Texture2D" uid="uid://bcqx0n4sb4q06" path="res://assets/CutsceneAssets/BackgroundParralax/greensky/greensky-1.png.png" id="15_i7f1s"]
+[ext_resource type="Texture2D" uid="uid://df44gs4ywdv1u" path="res://assets/CutsceneAssets/BackgroundParralax/B23.png" id="15_xitki"]
+[ext_resource type="Texture2D" uid="uid://k1m88t65efux" path="res://assets/CutsceneAssets/BackgroundParralax/B24.png" id="16_yykni"]
+[ext_resource type="Texture2D" uid="uid://8tfhvf2i11bt" path="res://assets/CutsceneAssets/Faces/client13-4.png.png" id="21_3ada7"]
+[ext_resource type="Texture2D" uid="uid://b8fcjx642tkr2" path="res://assets/CutsceneAssets/BackgroundParralax/Night/CB41.png" id="22_kbdpv"]
+[ext_resource type="Texture2D" uid="uid://cdocvh8b6440e" path="res://assets/CutsceneAssets/BackgroundParralax/Night/CB43real.png" id="23_7fjai"]
+[ext_resource type="Texture2D" uid="uid://dev88i7mk3wki" path="res://assets/CutsceneAssets/BackgroundParralax/Night/CB43.png" id="24_fx85i"]
+[ext_resource type="Texture2D" uid="uid://ci0yks85f6rrp" path="res://assets/CutsceneAssets/BackgroundParralax/Night/CB45.png" id="25_jxkk5"]
+[ext_resource type="Script" uid="uid://crhnd147xuss4" path="res://scripts/screen_shake.gd" id="29_7fjai"]
 
 [sub_resource type="Resource" id="Resource_0gg0b"]
 script = ExtResource("10_ajdlv")
+seconds = 6.0
 portrait = ExtResource("11_ktgd5")
-text = "Roads are qiueter now, more bodies than humans. I'd better check on the client, I'm late for the next cleanout."
+text = "Roads are qiuet. I'd better check on the client, I'm late for the next cleanout."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_ktgd5"]
 script = ExtResource("10_ajdlv")
+seconds = 8.0
 portrait = ExtResource("12_2gool")
-text = "fzz... shzt...  Who the!? Oh, executive filth janitor. I have 7 researchers currently trapped in the building you were supposed to clean an hour ago! Do not test my patience."
+text = "fzz... shzt...  Who the!? Oh, cleaner. I have 3 researchers currently trapped in the buildings you were supposed to clean an hour ago! Do not test my patience."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_ur7ip"]
 script = ExtResource("10_ajdlv")
+seconds = 8.0
 portrait = ExtResource("11_ktgd5")
-text = "Yada Yada I can barely hear you through that stuck up mask, your researchers can wait. I ran into... traffic en route, be there shortly"
+text = "Ya ya, I can barely hear you through that stuck up mask, your researchers can wait. I ran into... traffic en route, be there shortly"
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_qf8jl"]
 script = ExtResource("2_gdwq0")
 lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_0gg0b"), SubResource("Resource_ktgd5"), SubResource("Resource_ur7ip")])
 zombie_count = 36
-zombie_distance_max = 18000.0
+zombie_distance_max = 20000.0
 background_textures = Array[Texture2D]([ExtResource("1_t5wr7"), ExtResource("2_q4ftq"), ExtResource("3_wo4kq"), ExtResource("4_t5wr7"), ExtResource("7_tccf1"), ExtResource("6_2fhnt"), ExtResource("7_73lu8"), null])
 metadata/_custom_type_script = "uid://c7bnpohbanxbv"
 
+[sub_resource type="Resource" id="Resource_kbdpv"]
+script = ExtResource("10_ajdlv")
+seconds = 6.0
+portrait = ExtResource("12_2gool")
+text = "Thank you, with so few of us, even a loss of one researcher would ruin our program."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_7fjai"]
+script = ExtResource("10_ajdlv")
+seconds = 6.0
+portrait = ExtResource("11_ktgd5")
+text = "Happy to help, looks like you have two buildings registered on the schedule?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_fx85i"]
+script = ExtResource("10_ajdlv")
+seconds = 6.0
+portrait = ExtResource("12_2gool")
+text = "Yes, this next one might be a bit trickier to navigate."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_ysxdj"]
+script = ExtResource("2_gdwq0")
+lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_kbdpv"), SubResource("Resource_7fjai"), SubResource("Resource_fx85i")])
+zombie_count = 100
+zombie_distance_max = 30000.0
+background_textures = Array[Texture2D]([ExtResource("13_eyp0h"), ExtResource("14_3ada7"), ExtResource("15_xitki"), ExtResource("16_yykni"), null])
+metadata/_custom_type_script = "uid://c7bnpohbanxbv"
+
+[sub_resource type="Resource" id="Resource_jxkk5"]
+script = ExtResource("10_ajdlv")
+seconds = 4.0
+portrait = ExtResource("11_ktgd5")
+text = "Wind must have carried up old crematorium ashes. "
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_3e1f5"]
+script = ExtResource("10_ajdlv")
+seconds = 3.0
+portrait = ExtResource("21_3ada7")
+text = "Untouched for decades and still there lies more."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_spdx3"]
+script = ExtResource("10_ajdlv")
+seconds = 3.0
+portrait = ExtResource("11_ktgd5")
+text = "Just how many bodies did they burn to stop the infection?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_h4lxm"]
+script = ExtResource("10_ajdlv")
+seconds = 15.0
+portrait = ExtResource("21_3ada7")
+text = "I left on the roof of my facility some left over glass-mirror panels. Your weapons beam should bounce off and through at the same time, useful for hitting multiple targets."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_qxifd"]
+script = ExtResource("10_ajdlv")
+seconds = 2.0
+portrait = ExtResource("11_ktgd5")
+text = "Thank you."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
 [sub_resource type="Resource" id="Resource_jarvi"]
 script = ExtResource("2_gdwq0")
-zombie_count = 2
+lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_jxkk5"), SubResource("Resource_3e1f5"), SubResource("Resource_spdx3"), SubResource("Resource_h4lxm"), SubResource("Resource_qxifd")])
+zombie_count = 100
+zombie_distance_max = 30000.0
 background_textures = Array[Texture2D]([ExtResource("12_ur7ip"), ExtResource("13_2gool"), ExtResource("14_jarvi"), ExtResource("15_i7f1s"), null])
+metadata/_custom_type_script = "uid://c7bnpohbanxbv"
+
+[sub_resource type="Resource" id="Resource_3ada7"]
+script = ExtResource("2_gdwq0")
+background_textures = Array[Texture2D]([ExtResource("22_kbdpv"), ExtResource("23_7fjai"), ExtResource("24_fx85i"), ExtResource("25_jxkk5")])
 metadata/_custom_type_script = "uid://c7bnpohbanxbv"
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pxlae"]
@@ -306,7 +390,7 @@ corner_detail = 5
 
 [node name="Cutscene" type="Node2D" unique_id=1093653990 node_paths=PackedStringArray("background_layers")]
 script = ExtResource("1_4pkki")
-pre_level_table = Array[ExtResource("2_gdwq0")]([SubResource("Resource_qf8jl"), SubResource("Resource_jarvi")])
+pre_level_table = Array[ExtResource("2_gdwq0")]([SubResource("Resource_qf8jl"), SubResource("Resource_ysxdj"), SubResource("Resource_jarvi"), SubResource("Resource_3ada7")])
 background_layers = [NodePath("Parallax/Parallax2D4"), NodePath("Parallax/Parallax2D3"), NodePath("Parallax/Parallax2D2"), NodePath("Parallax/Parallax2D"), NodePath("Parallax/Parallax2D5"), NodePath("Parallax/Parallax2D6"), NodePath("Parallax/Parallax2D7")]
 
 [node name="Parallax" type="Node2D" parent="." unique_id=39008634]
@@ -411,6 +495,7 @@ zoom = Vector2(0.615, 0.615)
 limit_top = -1080
 limit_bottom = 0
 position_smoothing_enabled = true
+script = ExtResource("29_7fjai")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=217962534]
 libraries/ = SubResource("AnimationLibrary_73lu8")
@@ -418,6 +503,8 @@ autoplay = &"Start"
 next/Start = &"ZombieAttack"
 
 [node name="Area2D2" parent="." unique_id=1853806185 instance=ExtResource("9_73lu8")]
+z_index = 5
+z_as_relative = false
 position = Vector2(3101, -114)
 
 [node name="DialogueBox" parent="." unique_id=920493074 instance=ExtResource("11_pejgv")]
@@ -430,6 +517,7 @@ seconds_per_line = 7.0
 anchors_preset = -1
 anchor_top = 0.016975308
 anchor_right = 0.014756944
+anchor_bottom = 0.016975308
 offset_left = 977.0
 offset_top = 594.0
 offset_right = 1105.0

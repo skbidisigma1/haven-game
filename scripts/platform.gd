@@ -188,10 +188,15 @@ func _housing_size() -> Vector2:
 	return Vector2(pivot_length if pivot else mirror_length, HOUSING_THICKNESS)
 
 func stop_drag() -> void:
+	var was_dragging := is_dragging
 	is_dragging = false
 	blocked = false
 	if active_dragged_platform == self: active_dragged_platform = null
 	_update_look()
+	# Only click when the player actually let go of this piece
+	# (pressing GO also calls stop_drag on every mirror).
+	if was_dragging:
+		get_tree().call_group("place_sound", "play")
 
 func placement_is_clear(at: Vector2, angle: float) -> bool:
 	var xform := Transform2D(angle, at)
@@ -269,15 +274,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			# Pivots can't be dragged: left-click turns them one way, right-click the other.
 			if event.button_index == MOUSE_BUTTON_LEFT:
 				rotate_platform(45)
+				get_tree().call_group("rotate_sound", "play")
 			elif event.button_index == MOUSE_BUTTON_RIGHT:
 				rotate_platform(-45)
+				get_tree().call_group("rotate_sound", "play")
 		elif event.button_index == MOUSE_BUTTON_RIGHT or (event.button_index == MOUSE_BUTTON_LEFT and event.double_click):
 			stop_drag()
 			rotate_platform(45)
+			get_tree().call_group("rotate_sound", "play")
 		elif event.button_index == MOUSE_BUTTON_LEFT and active_dragged_platform == null:
 			active_dragged_platform = self
 			is_dragging = true
 			drag_offset = global_position - pointer
+			get_tree().call_group("pickup_sound", "play")
 		get_viewport().set_input_as_handled()
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_R and (under_pointer or is_dragging):
 		rotate_platform(-45 if event.shift_pressed else 45)

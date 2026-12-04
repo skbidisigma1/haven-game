@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cfx1v7p8s62gc" path="res://assets/CutsceneAssets/BackgroundParralax/Cutscene Background road.png" id="8_1ajci"]
 [ext_resource type="PackedScene" uid="uid://iwe0dgurkgnv" path="res://scenes/Logo.tscn" id="9_jk1qb"]
 [ext_resource type="PackedScene" uid="uid://cw1cwgxb1txa5" path="res://assets/CutsceneAssets/Van.tscn" id="10_van"]
+[ext_resource type="Script" uid="uid://b6t4s06gx41uv" path="res://scripts/sound_settings.gd" id="11_lgwnu"]
 
 [node name="Main_Menu" type="Control" unique_id=178415702]
 layout_mode = 3
@@ -96,7 +97,7 @@ autoscroll = Vector2(-35, 0)
 position = Vector2(0, -249)
 texture = ExtResource("8_1ajci")
 
-[node name="Van" parent="." instance=ExtResource("10_van")]
+[node name="Van" parent="." unique_id=1985204049 instance=ExtResource("10_van")]
 position = Vector2(-148, 624)
 scale = Vector2(0.4, 0.4)
 collision_layer = 0
@@ -146,7 +147,7 @@ offset_left = 410.0
 offset_top = 344.0
 offset_right = 742.0
 offset_bottom = 394.0
-text = "SOUND ON"
+text = "SETTINGS"
 
 [node name="LevelMakerButton" type="Button" parent="Node2D" unique_id=146867891]
 unique_name_in_owner = true
@@ -165,6 +166,71 @@ offset_top = 464.0
 offset_right = 742.0
 offset_bottom = 514.0
 text = "LOAD CODE"
+
+[node name="SoundSettings" type="PanelContainer" parent="." unique_id=1274970056]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 434.0
+offset_top = 234.0
+offset_right = 686.0
+offset_bottom = 447.0
+script = ExtResource("11_lgwnu")
+
+[node name="MarginContainer" type="MarginContainer" parent="SoundSettings" unique_id=102268043]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SoundSettings/MarginContainer" unique_id=351783576]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="SoundSettings/MarginContainer/VBoxContainer" unique_id=2109909499]
+layout_mode = 2
+theme_override_constants/line_spacing = 10
+text = "SETTINGS"
+
+[node name="ClicksRow" type="HBoxContainer" parent="SoundSettings/MarginContainer/VBoxContainer" unique_id=1542796281]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SoundSettings/MarginContainer/VBoxContainer/ClicksRow" unique_id=672353477]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Tactile Sound
+"
+
+[node name="Clicks" type="HSlider" parent="SoundSettings/MarginContainer/VBoxContainer/ClicksRow" unique_id=2002207142]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ExplosionsRow" type="HBoxContainer" parent="SoundSettings/MarginContainer/VBoxContainer" unique_id=1967625827]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SoundSettings/MarginContainer/VBoxContainer/ExplosionsRow" unique_id=2062703364]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "VFX"
+
+[node name="Explosions" type="HSlider" parent="SoundSettings/MarginContainer/VBoxContainer/ExplosionsRow" unique_id=1778442531]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MuteAll" type="CheckButton" parent="SoundSettings/MarginContainer/VBoxContainer" unique_id=1775605848]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mute All"
+
+[node name="Close" type="Button" parent="SoundSettings/MarginContainer/VBoxContainer" unique_id=2044245888]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
 
 [node name="LoadPanel" type="PanelContainer" parent="." unique_id=889063310]
 unique_name_in_owner = true
@@ -208,7 +274,7 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Play"
 
-[node name="EditCodeButton" type="Button" parent="LoadPanel/VBox/Buttons"]
+[node name="EditCodeButton" type="Button" parent="LoadPanel/VBox/Buttons" unique_id=216791221]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Edit in Level Maker"

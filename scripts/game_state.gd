@@ -26,8 +26,32 @@ var test_return_scene: String = EDITOR_SCENE
 # What the editor had open, so it comes back after a test.
 var editor_level: Dictionary = {}
 var editor_level_index: int = -1
+const SETTINGS_PATH := "user://settings.cfg"
+
+# Sets a bus's volume from 0.0 (silent) to 1.0 (full) and remembers it.
+func set_volume(bus: String, value: float, save := true) -> void:
+	var i := AudioServer.get_bus_index(bus)
+	if i == -1: return  # no bus with that name
+	AudioServer.set_bus_volume_db(i, linear_to_db(value))
+	AudioServer.set_bus_mute(i, value <= 0.0)
+	if save: _save_setting("volume", bus, value)
+
+func _save_setting(section: String, key: String, value) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)  # keep the settings already saved
+	cfg.set_value(section, key, value)
+	cfg.save(SETTINGS_PATH)
+
+# Puts back the settings saved last time the game was played.
+func load_volumes() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SETTINGS_PATH) != OK: return
+	if cfg.has_section("volume"):
+		for bus in cfg.get_section_keys("volume"):
+			set_volume(bus, cfg.get_value("volume", bus), false)
 
 func _ready() -> void:
+	load_volumes()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var save := ConfigFile.new()
 	if save.load(save_path) == OK:

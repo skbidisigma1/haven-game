@@ -121,7 +121,7 @@ position = Vector2(0, -1)
 polygon = PackedVector2Array(32, -14, 32, 14, 14, 32, -14, 32, -32, 14, -32, -14, -14, -32, 14, -32)
 
 [node name="ReactorSprite" type="AnimatedSprite2D" parent="." unique_id=1563770042]
-z_index = 1
+z_index = 5
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_pxlae")
 animation = &"hit"
