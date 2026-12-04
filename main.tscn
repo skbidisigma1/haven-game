@@ -1,16 +1,28 @@
-[gd_scene load_steps=6 format=3]
-[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/laser_gun.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="3"]
-[ext_resource type="Script" path="res://scripts/arena.gd" id="4"]
-[ext_resource type="AudioStream" path="res://assets/laser.wav" id="5"]
-[node name="Main" type="Node2D"]
+[gd_scene format=3 uid="uid://yn0ebfvvxnac"]
+
+[ext_resource type="Script" uid="uid://ctbpvy4ktsv5j" path="res://scripts/main.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://clskkk07cjb2n" path="res://scenes/laser_gun.tscn" id="2"]
+[ext_resource type="Script" uid="uid://crhnd147xuss4" path="res://scripts/screen_shake.gd" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://b3v4yagameui" path="res://scenes/ui.tscn" id="3"]
+[ext_resource type="Script" uid="uid://c45jnio5wlt64" path="res://scripts/arena.gd" id="4"]
+[ext_resource type="AudioStream" uid="uid://brc680ycpk4sy" path="res://assets/laser.wav" id="5"]
+
+[node name="Main" type="Node2D" unique_id=1593703410]
 script = ExtResource("1")
-[node name="Arena" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1608356134]
+anchor_mode = 0
+script = ExtResource("2_7mycd")
+
+[node name="Arena" type="Node2D" parent="." unique_id=1057292979]
 script = ExtResource("4")
-[node name="LaserGun" parent="." instance=ExtResource("2")]
-[node name="LevelContainer" type="Node2D" parent="."]
-[node name="UI" parent="." instance=ExtResource("3")]
-[node name="LaserSound" type="AudioStreamPlayer" parent="."]
+
+[node name="LaserGun" parent="." unique_id=942687325 instance=ExtResource("2")]
+
+[node name="LevelContainer" type="Node2D" parent="." unique_id=1765674758]
+
+[node name="UI" parent="." unique_id=1670715370 instance=ExtResource("3")]
+
+[node name="LaserSound" type="AudioStreamPlayer" parent="." unique_id=354717390]
 stream = ExtResource("5")
 volume_db = -10.0

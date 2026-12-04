@@ -90,8 +90,22 @@ func hide_in_crack() -> void:
 	_update_look()
 
 func set_hit(hit: bool) -> void:
+	# Only explode the moment a zombie goes from not-hit to hit.
+	if hit and not is_hit and target_type == Type.ZOMBIE:
+		_explode()
 	is_hit = hit
 	_update_look()
+
+# Fires every particle node on this target once, shakes the screen, and plays the sound.
+func _explode() -> void:
+	for child in get_children():
+		if child is CPUParticles2D:
+			child.restart()
+	var sound := get_node_or_null("ExplodeSound") as AudioStreamPlayer2D
+	if sound:
+		sound.pitch_scale = randf_range(0.9, 1.1)  # slight variety so repeats don't sound robotic
+		sound.play()
+	get_tree().call_group("camera", "shake", 6.0)
 
 func _play(anim: StringName) -> void:
 	if not _has_animation(anim): return
@@ -106,11 +120,15 @@ func _has_animation(anim: StringName) -> bool:
 	return sprite != null and sprite.sprite_frames != null and sprite.sprite_frames.has_animation(anim)
 
 # Picks the animation and tint. Draws nothing itself.
+# Picks the animation and tint. Draws nothing itself.
 func _update_look() -> void:
 	if sprite:
-		if is_hit:
-			# Zombies fade to a ghostly teal, researchers flush red.
-			sprite.modulate = Color(0.44, 0.88, 0.8, 0.28) if target_type == Type.ZOMBIE else Color("ef8c73")
+		if target_type == Type.ZOMBIE:
+			# Hit zombies blow apart, so hide the body. Un-hit brings it back.
+			sprite.visible = not is_hit
+			sprite.modulate = Color.WHITE
+		elif is_hit:
+			sprite.modulate = Color("ef8c73")
 		else:
 			sprite.modulate = Color.WHITE
 		# Optional "hit" animation; otherwise go back to the normal one.

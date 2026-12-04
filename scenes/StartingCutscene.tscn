@@ -292,6 +292,18 @@ _data = {
 &"ZombieAttack": SubResource("Animation_4pkki")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2gool"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.11764706)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [node name="Cutscene" type="Node2D" unique_id=1093653990 node_paths=PackedStringArray("background_layers")]
 script = ExtResource("1_4pkki")
 pre_level_table = Array[ExtResource("2_gdwq0")]([SubResource("Resource_qf8jl"), SubResource("Resource_jarvi")])
@@ -412,13 +424,19 @@ position = Vector2(3101, -114)
 lines = Array[ExtResource("10_ajdlv")]([])
 seconds_per_line = 7.0
 
-[node name="SkipLayer" type="CanvasLayer" parent="."]
+[node name="SkipLayer" type="CanvasLayer" parent="." unique_id=303999009]
 
-[node name="SkipButton" type="Button" parent="SkipLayer"]
-offset_left = 1000.0
-offset_top = 20.0
-offset_right = 1128.0
-offset_bottom = 62.0
+[node name="SkipButton" type="Button" parent="SkipLayer" unique_id=432435617]
+anchors_preset = -1
+anchor_top = 0.016975308
+anchor_right = 0.014756944
+offset_left = 977.0
+offset_top = 594.0
+offset_right = 1105.0
+offset_bottom = 636.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0.8745098, 0.50980395)
+theme_override_styles/normal = SubResource("StyleBoxFlat_2gool")
 text = "Skip (E)"
+metadata/_edit_use_anchors_ = true

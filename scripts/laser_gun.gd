@@ -28,6 +28,7 @@ var struck_zombies: Array[Node] = []
 var struck_humans: Array[Node] = []
 var struck_reactors: Array[Node] = []
 @onready var muzzle: Marker2D = $Muzzle
+@onready var gun_sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 
 func clear_laser() -> void:
 	is_animating = false
@@ -41,6 +42,7 @@ func clear_laser() -> void:
 	struck_zombies.clear()
 	struck_humans.clear()
 	struck_reactors.clear()
+	_reset_gun_animation()
 	queue_redraw()
 
 # duration: how long the beam takes to grow.
@@ -49,6 +51,9 @@ func fire_laser(duration: float = 0.8, live_time: float = 0.0) -> Dictionary:
 	struck_zombies.clear()
 	struck_humans.clear()
 	struck_reactors.clear()
+	if gun_sprite and gun_sprite.sprite_frames.has_animation(&"shoot"):
+		print("shoot!")
+		gun_sprite.play(&"shoot")  # plays once, holds the last frame
 	_trace()
 	elapsed = 0.0
 	shoot_duration = maxf(duration, 0.01)
@@ -204,3 +209,11 @@ func cast_laser() -> Dictionary:
 	# A target may be reached by several branches: play its first impact only.
 	hits.sort_custom(func(a: Dictionary, b: Dictionary): return a["distance"] < b["distance"])
 	return {"segments": traced, "hit_zombies": zombies, "hit_humanoids": humans, "hits_sequence": hits, "reactor_hits": reactor_hits, "bounces": bounce_count}
+	
+	# Back to the looping idle animation, ready for the next shot.
+func _reset_gun_animation() -> void:
+	if gun_sprite and gun_sprite.sprite_frames.has_animation(&"idle"):
+		gun_sprite.play(&"idle")
+
+func _ready() -> void:
+	_reset_gun_animation()

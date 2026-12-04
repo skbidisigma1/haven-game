@@ -96,14 +96,20 @@ offset_bottom = 398.0
 [node name="Label" type="Label" parent="HelpPanel" unique_id=241608551]
 layout_mode = 2
 size_flags_vertical = 0
-text = "Drag pieces from the tray to place them. Drop a piece off the board to delete it.
-R or right-click rotates a piece. Shift reverses the turn. F toggles fixed. X or Delete removes a piece.
-Scroll over a wall to resize it, or scroll over a character or decoration to change its look. B changes the background.
-Drag a slider's dot to set its destination. Scroll over the dot to change travel time.
-Test plays your level. Share Code gives you a code others can paste into Load Code."
+text = "Drag - Drag out pieces from the tray to place them.
+R / right-click - Rotate a piece. Shift reverses the turn. 
+F - Toggles fixed.
+X or Delete - Removes a piece.
+Scroll - Resize walls, and changes character / decoration look.
+B - Change level background.
+(Slider) - Drag slider dot to set destination, scroll to set path time.
+
+(Test) plays your level. (Share Code) gives you a code others can paste into Load Code on the main menu.
+
+Note: Z-Delivery Co challenges players to make a visually pleasing and or challenging level to share with other!"
 autowrap_mode = 2
 
-[node name="SharePanel" type="PanelContainer" parent="."]
+[node name="SharePanel" type="PanelContainer" parent="." unique_id=26627422]
 visible = false
 z_index = 6
 layout_mode = 0
@@ -112,37 +118,37 @@ offset_top = 200.0
 offset_right = 906.0
 offset_bottom = 374.0
 
-[node name="Fields" type="VBoxContainer" parent="SharePanel"]
+[node name="Fields" type="VBoxContainer" parent="SharePanel" unique_id=298141889]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Instructions" type="Label" parent="SharePanel/Fields"]
+[node name="Instructions" type="Label" parent="SharePanel/Fields" unique_id=1734031783]
 layout_mode = 2
 text = "Share this code. Players can paste it into Load Code."
 
-[node name="Code" type="LineEdit" parent="SharePanel/Fields"]
+[node name="Code" type="LineEdit" parent="SharePanel/Fields" unique_id=863259910]
 layout_mode = 2
 editable = false
 
-[node name="Notice" type="Label" parent="SharePanel/Fields"]
+[node name="Notice" type="Label" parent="SharePanel/Fields" unique_id=1275005042]
 layout_mode = 2
 text = "This level has no zombies. It will play as a test shot."
 
-[node name="Actions" type="HBoxContainer" parent="SharePanel/Fields"]
+[node name="Actions" type="HBoxContainer" parent="SharePanel/Fields" unique_id=1913185673]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Copy" type="Button" parent="SharePanel/Fields/Actions"]
+[node name="Copy" type="Button" parent="SharePanel/Fields/Actions" unique_id=1128817839]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Copy code"
 
-[node name="Save" type="Button" parent="SharePanel/Fields/Actions"]
+[node name="Save" type="Button" parent="SharePanel/Fields/Actions" unique_id=1610389003]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Save code"
 
-[node name="Close" type="Button" parent="SharePanel/Fields/Actions"]
+[node name="Close" type="Button" parent="SharePanel/Fields/Actions" unique_id=173788184]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "Close"

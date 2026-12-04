@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://boavrocl3arwp" path="res://scripts/target.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://byhk8mbd7dtx6" path="res://assets/sprites/New Piskel (4) (1).png" id="2_7dar5"]
-[ext_resource type="Texture2D" uid="uid://ctoahuouhtsta" path="res://assets/sprites/GroundResearcher.png" id="3_1ee2n"]
+[ext_resource type="Texture2D" uid="uid://bd1w0winynoj" path="res://assets/sprites/GroundResearcher (2).png" id="3_1ee2n"]
 [ext_resource type="Texture2D" uid="uid://lypt8k5ghvpx" path="res://assets/sprites/Guard.png" id="3_vkd1g"]
 
 [sub_resource type="RectangleShape2D" id="Shape"]
@@ -256,3 +256,4 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_pxlae")
 animation = &"idle2"
 autoplay = "idle"
+frame_progress = 0.042360444
