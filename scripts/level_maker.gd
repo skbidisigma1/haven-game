@@ -149,7 +149,7 @@ func _gui_input(event: InputEvent) -> void:
 				var piece := _piece_at(event.position)
 				if piece:
 					_rotate(piece, -1 if event.shift_pressed else 1)
-					aget_tree().call_group("rotate_sound", "play")
+					get_tree().call_group("rotate_sound", "play")
 			MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN:
 				var grow := 1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1
 				# Wheel over a slider's handle: slower or faster.

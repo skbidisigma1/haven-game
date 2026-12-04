@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d2q2lhtvs68wh"]
+
+[ext_resource type="PackedScene" uid="uid://yn0ebfvvxnac" path="res://main.tscn" id="1_86t7k"]
+
+[node name="EndCutscene" type="Node2D" unique_id=2063336989]
+
+[node name="Main" parent="." unique_id=1593703410 instance=ExtResource("1_86t7k")]
+position = Vector2(-158.47072, -40.500473)
+
+[node name="GlitchLayer" type="CanvasLayer" parent="." unique_id=1964661497]
+layer = 50
+
+[node name="ColorRect" type="ColorRect" parent="GlitchLayer" unique_id=1201662927]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1893888384]
+layer = 60

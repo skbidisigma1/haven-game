@@ -30,33 +30,38 @@
 [ext_resource type="Texture2D" uid="uid://cdocvh8b6440e" path="res://assets/CutsceneAssets/BackgroundParralax/Night/CB43real.png" id="23_7fjai"]
 [ext_resource type="Texture2D" uid="uid://dev88i7mk3wki" path="res://assets/CutsceneAssets/BackgroundParralax/Night/CB43.png" id="24_fx85i"]
 [ext_resource type="Texture2D" uid="uid://ci0yks85f6rrp" path="res://assets/CutsceneAssets/BackgroundParralax/Night/CB45.png" id="25_jxkk5"]
+[ext_resource type="Texture2D" uid="uid://4fn3n6vrlag7" path="res://assets/CutsceneAssets/verystart/epicsky1-1.png (3).png" id="26_jxkk5"]
+[ext_resource type="Texture2D" uid="uid://dnmdtwt13gyge" path="res://assets/CutsceneAssets/verystart/epicsky1-2.png.png" id="27_3e1f5"]
+[ext_resource type="Texture2D" uid="uid://b7x8xtv13pvmf" path="res://assets/CutsceneAssets/Faces/client12-3.png.png" id="28_3e1f5"]
 [ext_resource type="Script" uid="uid://crhnd147xuss4" path="res://scripts/screen_shake.gd" id="29_7fjai"]
+[ext_resource type="Texture2D" uid="uid://b2avlpf72lco8" path="res://assets/CutsceneAssets/BackgroundParralax/city/city2-1.png.png" id="29_h4lxm"]
+[ext_resource type="Texture2D" uid="uid://bcdrsnse8kbs1" path="res://assets/CutsceneAssets/BackgroundParralax/city/city1-1.png.png" id="30_qxifd"]
 
 [sub_resource type="Resource" id="Resource_0gg0b"]
 script = ExtResource("10_ajdlv")
 seconds = 6.0
 portrait = ExtResource("11_ktgd5")
-text = "Roads are qiuet. I'd better check on the client, I'm late for the next cleanout."
+text = "Roads are qiuet. I'd better check on the client, I'm late for the my first cleanout."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_ktgd5"]
 script = ExtResource("10_ajdlv")
 seconds = 8.0
 portrait = ExtResource("12_2gool")
-text = "fzz... shzt...  Who the!? Oh, cleaner. I have 3 researchers currently trapped in the buildings you were supposed to clean an hour ago! Do not test my patience."
+text = "fzz... shzt...  Who the!? Oh, the new filth cleaner. I have a researchers currently trapped in the building you were supposed to clean an hour ago! Do not test my patience."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_ur7ip"]
 script = ExtResource("10_ajdlv")
-seconds = 8.0
+seconds = 4.0
 portrait = ExtResource("11_ktgd5")
-text = "Ya ya, I can barely hear you through that stuck up mask, your researchers can wait. I ran into... traffic en route, be there shortly"
+text = "Sorry sorry, I'm new to this job. I ran into... traffic en route, be there shortly"
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_qf8jl"]
 script = ExtResource("2_gdwq0")
 lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_0gg0b"), SubResource("Resource_ktgd5"), SubResource("Resource_ur7ip")])
-zombie_count = 36
+zombie_count = 20
 zombie_distance_max = 20000.0
 background_textures = Array[Texture2D]([ExtResource("1_t5wr7"), ExtResource("2_q4ftq"), ExtResource("3_wo4kq"), ExtResource("4_t5wr7"), ExtResource("7_tccf1"), ExtResource("6_2fhnt"), ExtResource("7_73lu8"), null])
 metadata/_custom_type_script = "uid://c7bnpohbanxbv"
@@ -85,37 +90,43 @@ metadata/_custom_type_script = "uid://dqr050wikffa4"
 [sub_resource type="Resource" id="Resource_ysxdj"]
 script = ExtResource("2_gdwq0")
 lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_kbdpv"), SubResource("Resource_7fjai"), SubResource("Resource_fx85i")])
-zombie_count = 100
+zombie_count = 40
 zombie_distance_max = 30000.0
 background_textures = Array[Texture2D]([ExtResource("13_eyp0h"), ExtResource("14_3ada7"), ExtResource("15_xitki"), ExtResource("16_yykni"), null])
 metadata/_custom_type_script = "uid://c7bnpohbanxbv"
 
 [sub_resource type="Resource" id="Resource_jxkk5"]
 script = ExtResource("10_ajdlv")
-seconds = 4.0
+seconds = 5.0
 portrait = ExtResource("11_ktgd5")
-text = "Wind must have carried up old crematorium ashes. "
+text = "Ash clouds stirred up again, not great for the solar panels I bet. "
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_3e1f5"]
 script = ExtResource("10_ajdlv")
 seconds = 3.0
 portrait = ExtResource("21_3ada7")
-text = "Untouched for decades and still there lies more."
+text = "Our ancestor's desperate burning only tore away our sky."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_spdx3"]
 script = ExtResource("10_ajdlv")
 seconds = 3.0
 portrait = ExtResource("11_ktgd5")
-text = "Just how many bodies did they burn to stop the infection?"
+text = "Just how many bodies did they burn to try and stop the infection?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_4yi8t"]
+script = ExtResource("10_ajdlv")
+seconds = 2.0
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_h4lxm"]
 script = ExtResource("10_ajdlv")
-seconds = 15.0
+seconds = 13.0
 portrait = ExtResource("21_3ada7")
-text = "I left on the roof of my facility some left over glass-mirror panels. Your weapons beam should bounce off and through at the same time, useful for hitting multiple targets."
+text = "On the roof of my facility I left some left over Glass-Mirror panels for you. 
+Light can bouce off and through these specialized mirrors, use them wisely."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_qxifd"]
@@ -127,15 +138,95 @@ metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_jarvi"]
 script = ExtResource("2_gdwq0")
-lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_jxkk5"), SubResource("Resource_3e1f5"), SubResource("Resource_spdx3"), SubResource("Resource_h4lxm"), SubResource("Resource_qxifd")])
-zombie_count = 100
-zombie_distance_max = 30000.0
+lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_jxkk5"), SubResource("Resource_3e1f5"), SubResource("Resource_spdx3"), SubResource("Resource_4yi8t"), SubResource("Resource_h4lxm"), SubResource("Resource_qxifd")])
+zombie_count = 50
+zombie_distance_max = 40000.0
 background_textures = Array[Texture2D]([ExtResource("12_ur7ip"), ExtResource("13_2gool"), ExtResource("14_jarvi"), ExtResource("15_i7f1s"), null])
 metadata/_custom_type_script = "uid://c7bnpohbanxbv"
 
+[sub_resource type="Resource" id="Resource_kb817"]
+script = ExtResource("10_ajdlv")
+seconds = 3.0
+portrait = ExtResource("11_ktgd5")
+text = "Alright, whats next on the schedule?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_6eu3v"]
+script = ExtResource("10_ajdlv")
+seconds = 12.0
+portrait = ExtResource("21_3ada7")
+text = "My next building has some state of the art Remote Pivot Mirrors installed, you may use them instead of your cable mirrors. Please be careful with them."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_6tksp"]
+script = ExtResource("10_ajdlv")
+seconds = 3.0
+portrait = ExtResource("11_ktgd5")
+text = "Remote Mirrors eh? makes my job a lot easier."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
 [sub_resource type="Resource" id="Resource_3ada7"]
 script = ExtResource("2_gdwq0")
+lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_kb817"), SubResource("Resource_6eu3v"), SubResource("Resource_6tksp")])
+zombie_count = 50
+zombie_distance_max = 20000.0
 background_textures = Array[Texture2D]([ExtResource("22_kbdpv"), ExtResource("23_7fjai"), ExtResource("24_fx85i"), ExtResource("25_jxkk5")])
+metadata/_custom_type_script = "uid://c7bnpohbanxbv"
+
+[sub_resource type="Resource" id="Resource_ax4b2"]
+script = ExtResource("10_ajdlv")
+seconds = 4.0
+portrait = ExtResource("28_3e1f5")
+text = "Fshzsht... $#%Is this thing working? Cleaner?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_jwth3"]
+script = ExtResource("10_ajdlv")
+seconds = 7.0
+portrait = ExtResource("11_ktgd5")
+text = "This is your new cleaner speaking, how do you have buildings in the city that are not torn open?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_era8d"]
+script = ExtResource("10_ajdlv")
+seconds = 10.0
+portrait = ExtResource("28_3e1f5")
+text = "Hah. Kid you havnt seen nothing yet, im just on the outskirts. The plants keep my territory from crumling, still get some breaches every now and then."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_pyg3v"]
+script = ExtResource("2_gdwq0")
+lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_ax4b2"), SubResource("Resource_jwth3"), SubResource("Resource_era8d")])
+zombie_count = 50
+zombie_distance_max = 30000.0
+background_textures = Array[Texture2D]([ExtResource("1_t5wr7"), ExtResource("2_q4ftq"), ExtResource("3_wo4kq"), ExtResource("4_t5wr7"), ExtResource("26_jxkk5"), ExtResource("27_3e1f5")])
+metadata/_custom_type_script = "uid://c7bnpohbanxbv"
+
+[sub_resource type="Resource" id="Resource_4h1tv"]
+script = ExtResource("10_ajdlv")
+seconds = 3.0
+portrait = ExtResource("11_ktgd5")
+text = "Anything new further into the city?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_g06ko"]
+script = ExtResource("10_ajdlv")
+seconds = 6.0
+portrait = ExtResource("28_3e1f5")
+text = "In my buildings? Timing-Mirrors, they sweep across on a timed track when hit."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_8omsv"]
+script = ExtResource("10_ajdlv")
+seconds = 10.0
+portrait = ExtResource("28_3e1f5")
+text = "But be warned, beyond my buildings, folks start to get strange out in the heart of the city, they say thats where the virus started you know."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_3k1ea"]
+script = ExtResource("2_gdwq0")
+lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_4h1tv"), SubResource("Resource_g06ko"), SubResource("Resource_8omsv")])
+background_textures = Array[Texture2D]([ExtResource("13_eyp0h"), ExtResource("14_3ada7"), ExtResource("15_xitki"), ExtResource("16_yykni"), ExtResource("29_h4lxm"), ExtResource("30_qxifd")])
 metadata/_custom_type_script = "uid://c7bnpohbanxbv"
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pxlae"]
@@ -390,7 +481,7 @@ corner_detail = 5
 
 [node name="Cutscene" type="Node2D" unique_id=1093653990 node_paths=PackedStringArray("background_layers")]
 script = ExtResource("1_4pkki")
-pre_level_table = Array[ExtResource("2_gdwq0")]([SubResource("Resource_qf8jl"), SubResource("Resource_ysxdj"), SubResource("Resource_jarvi"), SubResource("Resource_3ada7")])
+pre_level_table = Array[ExtResource("2_gdwq0")]([SubResource("Resource_qf8jl"), SubResource("Resource_ysxdj"), SubResource("Resource_jarvi"), SubResource("Resource_3ada7"), SubResource("Resource_pyg3v"), SubResource("Resource_3k1ea")])
 background_layers = [NodePath("Parallax/Parallax2D4"), NodePath("Parallax/Parallax2D3"), NodePath("Parallax/Parallax2D2"), NodePath("Parallax/Parallax2D"), NodePath("Parallax/Parallax2D5"), NodePath("Parallax/Parallax2D6"), NodePath("Parallax/Parallax2D7")]
 
 [node name="Parallax" type="Node2D" parent="." unique_id=39008634]
