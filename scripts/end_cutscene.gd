@@ -7,6 +7,7 @@ var ending := false
 func _ready() -> void:
 	$Main/UI.hide()                   # no buttons, no top bar
 	$Main/Arena.show_frame = false    # no border or grid dots
+	MusicPlayer.stop_music()
 
 # _enter_tree runs BEFORE the Game child's _ready, so the game loads the right level.
 func _enter_tree() -> void:

@@ -33,7 +33,12 @@ func _ready() -> void:
 	var skip: Button = $SkipLayer/SkipButton
 	skip.theme = UIStyle.theme()
 	skip.pressed.connect(finish_cutscene)
-	MusicPlayer.play_menu()
+		# The finale's cutscene is silent. Every other one plays the menu music.
+		# These cutscenes are silent: levels 9, 10 and the finale. Every other one plays the menu music.
+	if GameState.current_level_index >= 8:
+		MusicPlayer.stop_music()
+	else:
+		MusicPlayer.play_menu()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("skip"):

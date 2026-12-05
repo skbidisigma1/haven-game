@@ -387,7 +387,7 @@ metadata/_custom_type_script = "uid://dqr050wikffa4"
 script = ExtResource("10_ajdlv")
 seconds = 17.0
 portrait = ExtResource("11_ktgd5")
-text = "Not even a driver I suppose, I found this truck out in the desert abandoned like me, just followed the coordinates inside, with this radio for contact."
+text = "Not even a cleaner I suppose, I found this truck out in the desert abandoned like me, just followed the coordinates inside, with this radio for contact."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_1vsnd"]
