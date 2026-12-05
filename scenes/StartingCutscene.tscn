@@ -36,6 +36,10 @@
 [ext_resource type="Script" uid="uid://crhnd147xuss4" path="res://scripts/screen_shake.gd" id="29_7fjai"]
 [ext_resource type="Texture2D" uid="uid://b2avlpf72lco8" path="res://assets/CutsceneAssets/BackgroundParralax/city/city2-1.png.png" id="29_h4lxm"]
 [ext_resource type="Texture2D" uid="uid://bcdrsnse8kbs1" path="res://assets/CutsceneAssets/BackgroundParralax/city/city1-1.png.png" id="30_qxifd"]
+[ext_resource type="Texture2D" uid="uid://dmdlqw7lson1y" path="res://assets/CutsceneAssets/BackgroundParralax/city/cityBB.png" id="31_6eu3v"]
+[ext_resource type="Texture2D" uid="uid://cx6aoiqkyakk5" path="res://assets/CutsceneAssets/Faces/client13-5.png.png" id="31_6tksp"]
+[ext_resource type="Texture2D" uid="uid://cuslxcshs0mxh" path="res://assets/CutsceneAssets/BackgroundParralax/city/cityB.png" id="32_6tksp"]
+[ext_resource type="Texture2D" uid="uid://bjm1a3ilchueo" path="res://assets/CutsceneAssets/Faces/demon.png" id="32_pyg3v"]
 
 [sub_resource type="Resource" id="Resource_0gg0b"]
 script = ExtResource("10_ajdlv")
@@ -204,7 +208,7 @@ metadata/_custom_type_script = "uid://c7bnpohbanxbv"
 
 [sub_resource type="Resource" id="Resource_4h1tv"]
 script = ExtResource("10_ajdlv")
-seconds = 3.0
+seconds = 4.0
 portrait = ExtResource("11_ktgd5")
 text = "Anything new further into the city?"
 metadata/_custom_type_script = "uid://dqr050wikffa4"
@@ -213,7 +217,7 @@ metadata/_custom_type_script = "uid://dqr050wikffa4"
 script = ExtResource("10_ajdlv")
 seconds = 6.0
 portrait = ExtResource("28_3e1f5")
-text = "In my buildings? Timing-Mirrors, they sweep across on a timed track when hit."
+text = "Of my buildings? Timing-Mirrors, they sweep across on a timed track when hit."
 metadata/_custom_type_script = "uid://dqr050wikffa4"
 
 [sub_resource type="Resource" id="Resource_8omsv"]
@@ -226,7 +230,187 @@ metadata/_custom_type_script = "uid://dqr050wikffa4"
 [sub_resource type="Resource" id="Resource_3k1ea"]
 script = ExtResource("2_gdwq0")
 lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_4h1tv"), SubResource("Resource_g06ko"), SubResource("Resource_8omsv")])
+zombie_count = 50
+zombie_distance_max = 30000.0
 background_textures = Array[Texture2D]([ExtResource("13_eyp0h"), ExtResource("14_3ada7"), ExtResource("15_xitki"), ExtResource("16_yykni"), ExtResource("29_h4lxm"), ExtResource("30_qxifd")])
+metadata/_custom_type_script = "uid://c7bnpohbanxbv"
+
+[sub_resource type="Resource" id="Resource_sbm2e"]
+script = ExtResource("10_ajdlv")
+seconds = 5.0
+portrait = ExtResource("11_ktgd5")
+text = "Who would order a cleanout this deep into the city? Is anyone there?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_k52y5"]
+script = ExtResource("10_ajdlv")
+seconds = 8.0
+portrait = ExtResource("31_6tksp")
+text = "There is. Cleanout is neccacary to wipe the filth from this place. We require a sterile enviorment, cold fusion is nearly achieved."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_cu2m5"]
+script = ExtResource("10_ajdlv")
+seconds = 5.0
+portrait = ExtResource("11_ktgd5")
+text = "Cold fusion? Nothings gonna blow up if i hit the wrong thing right?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_4jlhe"]
+script = ExtResource("10_ajdlv")
+seconds = 6.0
+portrait = ExtResource("31_6tksp")
+text = "Gamma fusion chambers are strong, old Beta chambers deeper in the city, not so much."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_dvobu"]
+script = ExtResource("2_gdwq0")
+lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_sbm2e"), SubResource("Resource_k52y5"), SubResource("Resource_cu2m5"), SubResource("Resource_4jlhe")])
+zombie_count = 70
+zombie_distance_max = 30000.0
+background_textures = Array[Texture2D]([ExtResource("12_ur7ip"), ExtResource("13_2gool"), ExtResource("14_jarvi"), ExtResource("15_i7f1s"), ExtResource("29_h4lxm"), ExtResource("30_qxifd")])
+metadata/_custom_type_script = "uid://c7bnpohbanxbv"
+
+[sub_resource type="Resource" id="Resource_ggxv7"]
+script = ExtResource("10_ajdlv")
+seconds = 3.0
+portrait = ExtResource("31_6tksp")
+text = "I have sent scientist to watch you try out old Beta reactors."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_t7f3o"]
+script = ExtResource("10_ajdlv")
+seconds = 3.0
+portrait = ExtResource("11_ktgd5")
+text = "Great thanks, now I'm the experiment."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_f4k7q"]
+script = ExtResource("10_ajdlv")
+seconds = 4.0
+portrait = ExtResource("31_6tksp")
+text = "Not yet you are not. Can you feel city's heartbeat?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_7qipg"]
+script = ExtResource("10_ajdlv")
+seconds = 2.0
+portrait = ExtResource("11_ktgd5")
+text = "What?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_7rijb"]
+script = ExtResource("2_gdwq0")
+lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_ggxv7"), SubResource("Resource_t7f3o"), SubResource("Resource_f4k7q"), SubResource("Resource_7qipg")])
+zombie_count = 70
+zombie_distance_max = 30000.0
+background_textures = Array[Texture2D]([ExtResource("22_kbdpv"), ExtResource("23_7fjai"), ExtResource("24_fx85i"), ExtResource("25_jxkk5"), ExtResource("29_h4lxm"), ExtResource("30_qxifd")])
+metadata/_custom_type_script = "uid://c7bnpohbanxbv"
+
+[sub_resource type="Resource" id="Resource_3cmtt"]
+script = ExtResource("10_ajdlv")
+seconds = 3.0
+text = "..."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_k8r5l"]
+script = ExtResource("10_ajdlv")
+seconds = 2.0
+portrait = ExtResource("11_ktgd5")
+text = "It feels like somethings watching me."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_mu5te"]
+script = ExtResource("10_ajdlv")
+seconds = 8.0
+portrait = ExtResource("32_pyg3v")
+text = "No, simply observing a newcomer. Welcome to the city,
+enjoy this place,
+I expect you will be staying."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_qfon1"]
+script = ExtResource("10_ajdlv")
+seconds = 2.0
+portrait = ExtResource("11_ktgd5")
+text = "Thanks?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_dqv4d"]
+script = ExtResource("2_gdwq0")
+lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_3cmtt"), SubResource("Resource_k8r5l"), SubResource("Resource_mu5te"), SubResource("Resource_qfon1")])
+zombie_count = 70
+zombie_distance_max = 30000.0
+background_textures = Array[Texture2D]([ExtResource("1_t5wr7"), ExtResource("2_q4ftq"), ExtResource("3_wo4kq"), ExtResource("4_t5wr7"), ExtResource("29_h4lxm"), ExtResource("30_qxifd")])
+metadata/_custom_type_script = "uid://c7bnpohbanxbv"
+
+[sub_resource type="Resource" id="Resource_ji757"]
+script = ExtResource("10_ajdlv")
+portrait = ExtResource("32_pyg3v")
+text = "Surely you know what happens to those who venture here yes?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_cbai5"]
+script = ExtResource("10_ajdlv")
+portrait = ExtResource("11_ktgd5")
+text = "I dont believe in ghost stories, if the virus started here, then so be it, its not like more will rise here as well."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_ukmac"]
+script = ExtResource("10_ajdlv")
+portrait = ExtResource("32_pyg3v")
+text = "Your brain function almost like a machine, I like you."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_7lt0q"]
+script = ExtResource("2_gdwq0")
+lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_ji757"), SubResource("Resource_cbai5"), SubResource("Resource_ukmac")])
+zombie_count = 70
+zombie_distance_max = 30000.0
+background_textures = Array[Texture2D]([ExtResource("22_kbdpv"), ExtResource("23_7fjai"), ExtResource("24_fx85i"), ExtResource("25_jxkk5"), ExtResource("29_h4lxm"), ExtResource("30_qxifd")])
+metadata/_custom_type_script = "uid://c7bnpohbanxbv"
+
+[sub_resource type="Resource" id="Resource_5kfga"]
+script = ExtResource("10_ajdlv")
+seconds = 3.0
+portrait = ExtResource("11_ktgd5")
+text = "Are you even a cleanout client?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_7ex2q"]
+script = ExtResource("10_ajdlv")
+seconds = 5.0
+text = "I am so much more, but what are you?"
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_jt4xg"]
+script = ExtResource("10_ajdlv")
+seconds = 17.0
+portrait = ExtResource("11_ktgd5")
+text = "Not even a driver I suppose, I found this truck out in the desert abandoned like me, just followed the coordinates inside, with this radio for contact."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_1vsnd"]
+script = ExtResource("10_ajdlv")
+seconds = 8.0
+portrait = ExtResource("11_ktgd5")
+text = "It has taken me so many places. Please, I dont want to leave this life."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_kg3nr"]
+script = ExtResource("10_ajdlv")
+seconds = 5.0
+portrait = ExtResource("11_ktgd5")
+text = "Its out of my control now isn't it. I can't stop driving. 
+I cant stop."
+metadata/_custom_type_script = "uid://dqr050wikffa4"
+
+[sub_resource type="Resource" id="Resource_dk8r8"]
+script = ExtResource("2_gdwq0")
+lines = Array[ExtResource("10_ajdlv")]([SubResource("Resource_5kfga"), SubResource("Resource_7ex2q"), SubResource("Resource_jt4xg"), SubResource("Resource_1vsnd"), SubResource("Resource_kg3nr")])
+zombie_count = 3
+zombie_distance_max = 30000.0
+background_textures = Array[Texture2D]([null, null, null, null, ExtResource("31_6eu3v"), ExtResource("32_6tksp")])
 metadata/_custom_type_script = "uid://c7bnpohbanxbv"
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pxlae"]
@@ -481,7 +665,7 @@ corner_detail = 5
 
 [node name="Cutscene" type="Node2D" unique_id=1093653990 node_paths=PackedStringArray("background_layers")]
 script = ExtResource("1_4pkki")
-pre_level_table = Array[ExtResource("2_gdwq0")]([SubResource("Resource_qf8jl"), SubResource("Resource_ysxdj"), SubResource("Resource_jarvi"), SubResource("Resource_3ada7"), SubResource("Resource_pyg3v"), SubResource("Resource_3k1ea")])
+pre_level_table = Array[ExtResource("2_gdwq0")]([SubResource("Resource_qf8jl"), SubResource("Resource_ysxdj"), SubResource("Resource_jarvi"), SubResource("Resource_3ada7"), SubResource("Resource_pyg3v"), SubResource("Resource_3k1ea"), SubResource("Resource_dvobu"), SubResource("Resource_7rijb"), SubResource("Resource_dqv4d"), SubResource("Resource_7lt0q"), SubResource("Resource_dk8r8")])
 background_layers = [NodePath("Parallax/Parallax2D4"), NodePath("Parallax/Parallax2D3"), NodePath("Parallax/Parallax2D2"), NodePath("Parallax/Parallax2D"), NodePath("Parallax/Parallax2D5"), NodePath("Parallax/Parallax2D6"), NodePath("Parallax/Parallax2D7")]
 
 [node name="Parallax" type="Node2D" parent="." unique_id=39008634]
@@ -542,7 +726,7 @@ texture = ExtResource("3_74wep")
 
 [node name="Parallax2D6" type="Parallax2D" parent="Parallax" unique_id=1523790097]
 texture_filter = 1
-scroll_scale = Vector2(0.9, 1)
+scroll_scale = Vector2(0.5, 1)
 scroll_offset = Vector2(0, -291)
 repeat_size = Vector2(3840, 0)
 

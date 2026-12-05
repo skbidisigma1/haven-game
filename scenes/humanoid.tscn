@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://boavrocl3arwp" path="res://scripts/target.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://byhk8mbd7dtx6" path="res://assets/sprites/New Piskel (4) (1).png" id="2_7dar5"]
+[ext_resource type="Texture2D" uid="uid://bc1wkpekv4xm4" path="res://assets/sprites/ZOMBIEEVOLVED.png" id="2_mg15w"]
 [ext_resource type="Texture2D" uid="uid://bd1w0winynoj" path="res://assets/sprites/GroundResearcher (2).png" id="3_1ee2n"]
 [ext_resource type="Texture2D" uid="uid://lypt8k5ghvpx" path="res://assets/sprites/Guard.png" id="3_vkd1g"]
 
@@ -132,6 +133,46 @@ region = Rect2(128, 128, 64, 64)
 atlas = ExtResource("3_vkd1g")
 region = Rect2(0, 192, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkstb"]
+atlas = ExtResource("2_mg15w")
+region = Rect2(0, 0, 128, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ji1hc"]
+atlas = ExtResource("2_mg15w")
+region = Rect2(128, 0, 128, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gbso"]
+atlas = ExtResource("2_mg15w")
+region = Rect2(256, 0, 128, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3ook"]
+atlas = ExtResource("2_mg15w")
+region = Rect2(0, 150, 128, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2sgo2"]
+atlas = ExtResource("2_mg15w")
+region = Rect2(128, 150, 128, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tuxy"]
+atlas = ExtResource("2_mg15w")
+region = Rect2(256, 150, 128, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7psuk"]
+atlas = ExtResource("2_mg15w")
+region = Rect2(0, 300, 128, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvoeb"]
+atlas = ExtResource("2_mg15w")
+region = Rect2(128, 300, 128, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvt27"]
+atlas = ExtResource("2_mg15w")
+region = Rect2(256, 300, 128, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wj6fw"]
+atlas = ExtResource("2_mg15w")
+region = Rect2(0, 450, 128, 150)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_pxlae"]
 animations = [{
 "frames": [{
@@ -241,6 +282,41 @@ animations = [{
 "loop": 1,
 "name": &"idle3",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rkstb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ji1hc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gbso")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3ook")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2sgo2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tuxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7psuk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvoeb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bvt27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wj6fw")
+}],
+"loop": 1,
+"name": &"idle4",
+"speed": 5.0
 }]
 
 [node name="Humanoid" type="Area2D" unique_id=1882189207]
@@ -254,6 +330,6 @@ shape = SubResource("Shape")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1856240615]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_pxlae")
-animation = &"idle2"
+animation = &"idle4"
 autoplay = "idle"
-frame_progress = 0.042360444
+frame_progress = 0.6182239

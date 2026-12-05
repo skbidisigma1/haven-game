@@ -27,6 +27,9 @@ var test_return_scene: String = EDITOR_SCENE
 var editor_level: Dictionary = {}
 var editor_level_index: int = -1
 const SETTINGS_PATH := "user://settings.cfg"
+# The last level never gets played: its cutscene leads into the corrupted ending instead.
+const END_LEVEL := 10  # level 11
+const END_SCENE := "res://scenes/end_cutscene.tscn"
 
 # Sets a bus's volume from 0.0 (silent) to 1.0 (full) and remembers it.
 func set_volume(bus: String, value: float, save := true) -> void:
@@ -55,7 +58,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var save := ConfigFile.new()
 	if save.load(save_path) == OK:
-		best_shots = save.get_value("campaign", "best_shots", {})
+		#best_shots = save.get_value("campaign", "best_shots", {})
 		muted = save.get_value("audio", "muted", false)
 	AudioServer.set_bus_mute(0, muted)
 
@@ -71,7 +74,10 @@ func go_to_level(index: int) -> void:
 # Called by the cutscene when it ends: start the level it was introducing.
 func cutscene_finished() -> void:
 	get_tree().paused = false
-	SceneTransition.change_scene(GAME_SCENE)
+	if current_level_index == END_LEVEL:
+		SceneTransition.change_scene(END_SCENE)
+	else:
+		SceneTransition.change_scene(GAME_SCENE)
 
 func complete_level(index: int, shots: int) -> void:
 	best_shots[index] = mini(shots, int(best_shots.get(index, 3)))

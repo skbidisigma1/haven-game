@@ -13,7 +13,7 @@ func _ready() -> void:
 	add_child(grid)
 	UIStyle.place(grid, 72, 230, 1008, 256)
 	var levels := GameState.LEVELS.all()
-	for i in levels.size():
+	for i in mini(levels.size(), GameState.END_LEVEL):
 		var record := "Not cleared"
 		if GameState.best_shots.has(i): record = "Clear / %d shot%s" % [GameState.best_shots[i], "" if GameState.best_shots[i] == 1 else "s"]
 		var button := UIStyle.button(grid, "%02d
@@ -25,10 +25,11 @@ func _ready() -> void:
 		if i == 0: button.grab_focus()
 	var back := UIStyle.button(self, "Back to title", func(): SceneTransition.change_scene(GameState.MENU_SCENE))
 	UIStyle.place(back, 72, 548, 200, 44)
-	UIStyle.place(UIStyle.label(self, "%d / %d levels complete" % [GameState.cleared_count(), levels.size()], 18, UIStyle.MINT), 800, 554, 280, 32)
+	UIStyle.place(UIStyle.label(self, "%d / %d levels complete" % [GameState.cleared_count(), GameState.END_LEVEL], 18, UIStyle.MINT), 800, 554, 280, 32)
 	MusicPlayer.play_menu()
 
 func _select(index: int) -> void:
 	GameState.current_level_index = index
-	GameState.story_mode = false
+	# Holding S plays that level's cutscene first and carries on in story mode.
+	GameState.story_mode = Input.is_key_pressed(KEY_S)
 	GameState.go_to_level(index)

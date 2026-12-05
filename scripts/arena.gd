@@ -9,6 +9,11 @@ var background := 0:
 	set(value):
 		background = value
 		queue_redraw()
+# Turn off to draw only the background picture (used by the end cutscene).
+var show_frame := true:
+	set(value):
+		show_frame = value
+		queue_redraw()
 
 func _ready() -> void:
 	var boundary := StaticBody2D.new()
@@ -24,6 +29,7 @@ func _ready() -> void:
 func _draw() -> void:
 	var picture: Texture2D = BACKGROUNDS[background] if background < BACKGROUNDS.size() else BACKGROUNDS[0]
 	draw_texture_rect(picture, Rect2(16, 104, 1120, 504), false)
+	if not show_frame: return
 	for x in range(32, 1136, 32):
 		for y in range(112, 608, 32):
 			draw_rect(Rect2(x, y, 2, 2), Color(0.28, 0.37, 0.39, 0.35))

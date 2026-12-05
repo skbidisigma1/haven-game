@@ -223,12 +223,13 @@ func _on_next_level_requested() -> void:
 		_back_to_editor()
 		return
 	if current_level_index < levels.size() - 1:
-		if GameState.story_mode:
-			# Playing through from the start: show the next level's cutscene first.
+		var next := current_level_index + 1
+		# Story mode, or heading into the finale: play the next level's cutscene first.
+		if GameState.story_mode or next == GameState.END_LEVEL:
+			GameState.story_mode = true
 			generation += 1
-			GameState.go_to_level(current_level_index + 1)
+			GameState.go_to_level(next)
 		else:
-			var next := current_level_index + 1
 			SceneTransition.cover(func(): load_level(next))
 	else:
 		_on_level_select_requested()
